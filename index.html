@@ -1,278 +1,647 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Building Tabular AI — From Structured Data to Decision Intelligence</title>
-<meta name="description" content="Building Tabular AI: a hands-on book giving structured data the scientific and engineering depth usually reserved for deep learning. 10 parts, 50 chapters, labs, and an end-to-end capstone.">
-<meta property="og:title" content="Building Tabular AI">
-<meta property="og:description" content="From Structured Data to Decision Intelligence — 10 parts, 50 chapters, hands-on labs, and a capstone.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://tabularbook.apartsin.com/">
-<meta property="og:image" content="https://tabularbook.apartsin.com/assets/book-cover.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230e1630'/%3E%3Cg fill='none' stroke='%2338e0c8' stroke-width='6'%3E%3Crect x='22' y='22' width='56' height='56' rx='6'/%3E%3Cline x1='22' y1='42' x2='78' y2='42'/%3E%3Cline x1='22' y1='60' x2='78' y2='60'/%3E%3Cline x1='45' y1='22' x2='45' y2='78'/%3E%3C/g%3E%3C/svg%3E">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Building Tabular AI: From Structured Data to Decision Intelligence. A practitioner's guide to tabular modeling, feature engineering, gradient boosting, deep tabular learning, causal inference, and decision intelligence." name="description"/>
+<title>Building Tabular AI: From Structured Data to Decision Intelligence</title>
+<meta content="Building Tabular AI: From Structured Data to Decision Intelligence" property="og:title"/>
+<meta content="A practitioner's guide to tabular modeling, feature engineering, gradient boosting, deep tabular learning, causal inference, and decision intelligence." property="og:description"/>
+<meta content="https://tabularbook.apartsin.com/assets/book-cover.jpg" property="og:image"/>
+<meta content="https://tabularbook.apartsin.com/" property="og:url"/>
+<meta content="book" property="og:type"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b1626'/%3E%3Cg fill='none' stroke='%237fd0ec' stroke-width='6'%3E%3Crect x='22' y='22' width='56' height='56' rx='6'/%3E%3Cline x1='22' y1='42' x2='78' y2='42'/%3E%3Cline x1='22' y1='60' x2='78' y2='60'/%3E%3Cline x1='45' y1='22' x2='45' y2='78'/%3E%3C/g%3E%3C/svg%3E">
 <style>
-  :root{
-    --bg:#0a1020; --bg2:#0e1630; --panel:#131d3a; --panel2:#182348;
-    --ink:#eaf0ff; --muted:#9fb0d6; --line:#26335f;
-    --teal:#38e0c8; --amber:#f6c453; --indigo:#7c8cff; --violet:#a879ff;
-    --maxw:1120px;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    margin:0; background:var(--bg); color:var(--ink);
-    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    -webkit-font-smoothing:antialiased;
-  }
-  a{color:var(--teal); text-decoration:none}
-  a:hover{text-decoration:underline}
-  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px}
-  h1,h2,h3{line-height:1.15; margin:0 0 .4em}
-  h2{font-size:clamp(1.5rem,3.2vw,2.1rem)}
-  .kicker{letter-spacing:.22em; text-transform:uppercase; font-size:.72rem; font-weight:700; color:var(--amber)}
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap');
 
-  /* Nav */
-  nav{position:sticky; top:0; z-index:50; backdrop-filter:blur(10px);
-    background:rgba(10,16,32,.72); border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex; align-items:center; gap:22px; height:60px}
-  nav .brand{font-weight:800; letter-spacing:.02em; color:var(--ink); margin-right:auto}
-  nav .brand span{color:var(--teal)}
-  nav a.nl{color:var(--muted); font-size:.9rem}
-  nav a.nl:hover{color:var(--ink); text-decoration:none}
-  .btn{display:inline-block; padding:.6em 1.15em; border-radius:10px; font-weight:700; font-size:.9rem;
-    background:linear-gradient(135deg,var(--teal),var(--indigo)); color:#06122a; border:0; cursor:pointer}
-  .btn:hover{text-decoration:none; filter:brightness(1.07)}
-  .btn.ghost{background:transparent; color:var(--ink); border:1px solid var(--line)}
-  @media(max-width:760px){nav a.nl{display:none}}
+*, *::before, *::after { box-sizing: border-box; }
 
-  /* Hero */
-  header.hero{position:relative; overflow:hidden;
+body.cover-page {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 30% 15%, #122338 0%, #0b1626 45%, #070d18 100%);
+    color: #dce5ee;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Faint row/column grid motif and vignette: rows and columns are where the book begins. */
+body.cover-page::before {
+    content: '';
+    position: fixed;
+    inset: 0;
     background:
-      radial-gradient(1000px 500px at 78% -10%, rgba(124,140,255,.28), transparent 60%),
-      radial-gradient(800px 480px at 8% 30%, rgba(56,224,200,.16), transparent 60%),
-      linear-gradient(180deg,var(--bg2),var(--bg));
-    border-bottom:1px solid var(--line)}
-  .hero .wrap{display:grid; grid-template-columns:1.15fr .85fr; gap:40px; align-items:center;
-    padding:64px 24px 72px}
-  .hero h1{font-size:clamp(2.1rem,5vw,3.5rem); font-weight:850; letter-spacing:-.02em;
-    background:linear-gradient(120deg,#fff,#cfe0ff 55%,var(--teal)); -webkit-background-clip:text; background-clip:text; color:transparent}
-  .hero .sub{font-size:clamp(1.05rem,2vw,1.3rem); color:var(--muted); max-width:34ch; margin:.6em 0 1.4em}
-  .hero .cta{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:26px}
-  .hero .stats{display:flex; gap:26px; flex-wrap:wrap; color:var(--muted); font-size:.86rem}
-  .hero .stats b{display:block; font-size:1.5rem; color:var(--ink); font-weight:800; line-height:1}
-  .coverwrap{justify-self:center; perspective:1400px}
-  .cover{width:min(330px,72vw); border-radius:14px; display:block;
-    box-shadow:0 30px 70px -20px rgba(0,0,0,.75), 0 0 0 1px var(--line);
-    transform:rotateY(-16deg) rotateX(4deg); transition:transform .5s ease}
-  .coverwrap:hover .cover{transform:rotateY(-6deg) rotateX(2deg)}
-  .cover.fallback{aspect-ratio:3/4; background:
-      radial-gradient(600px 300px at 70% 0%, rgba(124,140,255,.35), transparent 60%),
-      linear-gradient(160deg,#0e1630,#182348); display:flex; flex-direction:column;
-      justify-content:center; padding:32px; text-align:center}
-  .cover.fallback .k{color:var(--amber); letter-spacing:.2em; font-size:.6rem; text-transform:uppercase; font-weight:700}
-  .cover.fallback h3{font-size:1.8rem; margin:.4em 0; font-weight:850}
-  .cover.fallback p{color:var(--muted); font-size:.85rem}
-  @media(max-width:860px){.hero .wrap{grid-template-columns:1fr; text-align:center}
-    .hero .sub{margin-inline:auto} .hero .cta,.hero .stats{justify-content:center}
-    .coverwrap{order:-1; margin-bottom:8px}}
+        repeating-linear-gradient(0deg, rgba(120, 170, 220, 0.035) 0, rgba(120, 170, 220, 0.035) 1px, transparent 1px, transparent 48px),
+        repeating-linear-gradient(90deg, rgba(120, 170, 220, 0.035) 0, rgba(120, 170, 220, 0.035) 1px, transparent 1px, transparent 48px),
+        radial-gradient(ellipse at center, transparent 40%, rgba(5, 9, 16, 0.65) 100%);
+    pointer-events: none;
+    z-index: 1;
+}
 
-  /* Sections */
-  section{padding:64px 0; border-bottom:1px solid var(--line)}
-  .lead{color:var(--muted); max-width:64ch; font-size:1.06rem}
+body.cover-page .cover-wrap {
+    position: relative;
+    z-index: 2;
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
 
-  /* Verbs */
-  .verbs{display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin-top:34px}
-  .verb{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px 16px}
-  .verb .n{font-size:.7rem; color:var(--amber); font-weight:700; letter-spacing:.12em}
-  .verb h3{font-size:1.15rem; margin:.35em 0 .3em; color:var(--teal)}
-  .verb p{color:var(--muted); font-size:.85rem; margin:0}
-  @media(max-width:860px){.verbs{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:520px){.verbs{grid-template-columns:1fr}}
+body.cover-page .cover-image-wrapper { margin: 0 auto 1.4rem; }
+body.cover-page .cover-image { max-width: 280px; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 18px 48px rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.15); display: block; margin: 0 auto; }
+@media (max-width: 600px) { body.cover-page .cover-image { max-width: 200px; } }
+body.cover-page .hero {
+    min-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 0 3rem;
+    animation: coverFadeIn 0.9s ease-out both;
+}
 
-  /* Build list */
-  .build{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:26px}
-  .build div{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:13px 15px;
-    font-size:.9rem; color:#d6e0ff; display:flex; gap:10px; align-items:flex-start}
-  .build div::before{content:"▸"; color:var(--teal); font-weight:800}
-  @media(max-width:860px){.build{grid-template-columns:1fr 1fr}}
-  @media(max-width:560px){.build{grid-template-columns:1fr}}
+@keyframes coverFadeIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: none; }
+}
 
-  /* Parts grid */
-  .parts{display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin-top:34px}
-  .part{background:linear-gradient(160deg,var(--panel),var(--panel2)); border:1px solid var(--line);
-    border-radius:14px; padding:20px 22px; position:relative; overflow:hidden}
-  .part::after{content:attr(data-n); position:absolute; right:14px; top:6px; font-size:3.4rem; font-weight:850;
-    color:rgba(124,140,255,.12); line-height:1}
-  .part .pk{font-size:.7rem; letter-spacing:.14em; color:var(--amber); font-weight:700; text-transform:uppercase}
-  .part h3{font-size:1.12rem; margin:.3em 0 .5em}
-  .part ul{margin:0; padding-left:1.1em; color:var(--muted); font-size:.85rem}
-  .part ul li{margin:.15em 0}
-  @media(max-width:760px){.parts{grid-template-columns:1fr}}
+@media (prefers-reduced-motion: reduce) {
+    body.cover-page .hero,
+    body.cover-page .part-card { animation: none !important; transition: none !important; }
+}
 
-  /* Audience / paths */
-  .paths{display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:26px}
-  .path{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 18px}
-  .path h4{margin:0 0 .3em; color:var(--teal); font-size:1rem}
-  .path p{margin:0; color:var(--muted); font-size:.85rem}
-  @media(max-width:640px){.paths{grid-template-columns:1fr}}
+body.cover-page .edition-pill {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: clamp(0.66rem, 1.4vw, 0.8rem);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    color: rgba(150, 200, 235, 0.75);
+    border: 1px solid rgba(150, 200, 235, 0.22);
+    border-radius: 100px;
+    padding: 0.4rem 1.3rem;
+    margin-bottom: 1.6rem;
+    display: inline-block;
+}
 
-  /* Stack chips */
-  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:22px}
-  .chip{font-size:.78rem; color:#cfe0ff; background:var(--panel); border:1px solid var(--line);
-    padding:.4em .8em; border-radius:999px}
+body.cover-page .cover-title {
+    font-family: 'Cinzel', Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(2.1rem, 5.2vw, 3.4rem);
+    line-height: 1.18;
+    color: #e9f1f8;
+    letter-spacing: 0.02em;
+    margin: 0 0 0.55rem;
+    text-shadow: 0 0 36px rgba(110, 180, 235, 0.22), 0 2px 4px rgba(0, 0, 0, 0.45);
+}
 
-  footer{padding:44px 0 60px; color:var(--muted); font-size:.86rem}
-  footer .wrap{display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; align-items:center}
-  .badge{display:inline-block; font-size:.72rem; color:var(--amber); border:1px solid var(--line);
-    padding:.3em .7em; border-radius:999px; background:var(--panel)}
+body.cover-page .cover-title .title-arc {
+    display: block;
+    font-size: clamp(1.15rem, 2.9vw, 1.85rem);
+    font-weight: 500;
+    margin-top: 0.45rem;
+    background: linear-gradient(90deg, #6fc6e8 0%, #9fb6f0 35%, #d99ad0 70%, #f0c27a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: #9fb6f0;
+}
+
+body.cover-page .cover-subtitle {
+    font-size: clamp(1.18rem, 2.7vw, 1.58rem);
+    font-weight: 500;
+    color: rgba(229, 238, 246, 0.94);
+    max-width: 680px;
+    margin: 1.1rem auto 0;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+}
+
+body.cover-page .cover-separator {
+    margin: 1.6rem auto 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    width: 220px;
+}
+body.cover-page .cover-separator::before,
+body.cover-page .cover-separator::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(150, 200, 235, 0.4), transparent);
+}
+body.cover-page .cover-separator span {
+    color: rgba(150, 200, 235, 0.6);
+    font-size: 0.8rem;
+    line-height: 1;
+}
+body.cover-page .cover-authors {
+    margin: 0 auto;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: rgba(220, 229, 238, 0.72);
+    letter-spacing: 0.02em;
+}
+body.cover-page .cover-authors .name { color: rgba(229, 238, 246, 0.9); }
+body.cover-page .cover-authors .amp { margin: 0 0.5rem; opacity: 0.45; }
+
+body.cover-page .cover-promise {
+    font-size: clamp(1.04rem, 2vw, 1.22rem);
+    color: rgba(220, 229, 238, 0.88);
+    max-width: 720px;
+    margin: 1.7rem auto 0;
+    line-height: 1.75;
+}
+
+body.cover-page .cover-cta {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 2.3rem;
+}
+
+body.cover-page .btn-start,
+body.cover-page .btn-contents {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 8px;
+    padding: 0.85rem 2.1rem;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+
+body.cover-page .btn-start {
+    color: #081120;
+    background: linear-gradient(120deg, #7fd0ec 0%, #b6c6f4 55%, #f0c27a 130%);
+    box-shadow: 0 6px 26px rgba(110, 180, 235, 0.28);
+}
+body.cover-page .btn-start:hover,
+body.cover-page .btn-start:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 34px rgba(110, 180, 235, 0.4);
+    color: #081120;
+}
+
+body.cover-page .btn-contents {
+    color: rgba(220, 229, 238, 0.85);
+    border: 1px solid rgba(150, 200, 235, 0.35);
+    background: transparent;
+}
+body.cover-page .btn-contents:hover,
+body.cover-page .btn-contents:focus {
+    color: #eaf3fa;
+    border-color: rgba(150, 200, 235, 0.7);
+    background: rgba(110, 180, 235, 0.08);
+}
+
+body.cover-page .cover-meta {
+    display: flex;
+    justify-content: center;
+    gap: 1.6rem;
+    flex-wrap: wrap;
+    margin-top: 2.4rem;
+    font-size: 0.92rem;
+    color: rgba(220, 229, 238, 0.45);
+    letter-spacing: 0.05em;
+}
+
+body.cover-page .cover-section-title {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: clamp(1.25rem, 2.6vw, 1.7rem);
+    font-weight: 700;
+    color: #dfeaf4;
+    text-align: center;
+    letter-spacing: 0.06em;
+    margin: 0 0 0.4rem;
+}
+
+body.cover-page .cover-section-sub {
+    text-align: center;
+    font-style: italic;
+    color: rgba(220, 229, 238, 0.55);
+    font-size: 1.02rem;
+    margin: 0 0 2rem;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+body.cover-page .parts-section { padding: 2.5rem 0 1.5rem; }
+
+body.cover-page .part-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.1rem;
+}
+
+body.cover-page .part-card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    background: rgba(16, 30, 48, 0.72);
+    border: 1px solid rgba(150, 200, 235, 0.14);
+    border-radius: 12px;
+    padding: 1.5rem 1.4rem 1.3rem;
+    color: inherit;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+body.cover-page .part-card.static:hover { transform: none; }
+body.cover-page a.part-card:hover,
+body.cover-page a.part-card:focus {
+    transform: translateY(-4px);
+    border-color: rgba(150, 200, 235, 0.5);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+}
+body.cover-page .part-card.c1:hover, body.cover-page .part-card.c1:focus { border-color: #6fd0cd; }
+body.cover-page .part-card.c2:hover, body.cover-page .part-card.c2:focus { border-color: #d9bd7a; }
+body.cover-page .part-card.c3:hover, body.cover-page .part-card.c3:focus { border-color: #b3a2f5; }
+body.cover-page .part-card.c4:hover, body.cover-page .part-card.c4:focus { border-color: #ef9eb4; }
+
+body.cover-page .part-card .part-roman {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 0.55rem;
+}
+body.cover-page .part-card.c1 .part-roman { color: #6fd0cd; }
+body.cover-page .part-card.c2 .part-roman { color: #d9bd7a; }
+body.cover-page .part-card.c3 .part-roman { color: #b3a2f5; }
+body.cover-page .part-card.c4 .part-roman { color: #ef9eb4; }
+
+body.cover-page .part-card h3 {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 1.06rem;
+    font-weight: 700;
+    color: #e9f1f8;
+    margin: 0 0 0.55rem;
+    line-height: 1.35;
+}
+
+body.cover-page .part-card p {
+    font-size: 0.99rem;
+    color: rgba(220, 229, 238, 0.72);
+    line-height: 1.55;
+    margin: 0 0 1rem;
+    flex-grow: 1;
+}
+
+body.cover-page .part-card .part-count {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 0.74rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+}
+body.cover-page .part-card.c1 .part-count { color: #6fd0cd; }
+body.cover-page .part-card.c2 .part-count { color: #d9bd7a; }
+body.cover-page .part-card.c3 .part-count { color: #b3a2f5; }
+body.cover-page .part-card.c4 .part-count { color: #ef9eb4; }
+
+body.cover-page .series-section { padding: 3rem 0 1.5rem; }
+body.cover-page .series-section .part-grid { margin-top: 2.5rem; }
+body.cover-page .series-card { cursor: default; }
+body.cover-page .series-card:hover { transform: none; }
+body.cover-page .series-card .series-arc {
+    font-size: 0.95rem;
+    color: rgba(220, 229, 238, 0.7);
+    line-height: 1.5;
+    margin: 0 0 1rem;
+    flex-grow: 1;
+}
+body.cover-page .series-card .series-links {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 0.74rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+body.cover-page .series-card .series-links a {
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+}
+body.cover-page .series-card.c1 .series-links a { color: #6fd0cd; }
+body.cover-page .series-card.c2 .series-links a { color: #d9bd7a; }
+body.cover-page .series-card.c3 .series-links a { color: #b3a2f5; }
+body.cover-page .series-card.c4 .series-links a { color: #ef9eb4; }
+body.cover-page .series-card.c1 .series-links a:hover { border-bottom-color: #6fd0cd; }
+body.cover-page .series-card.c2 .series-links a:hover { border-bottom-color: #d9bd7a; }
+body.cover-page .series-card.c3 .series-links a:hover { border-bottom-color: #b3a2f5; }
+body.cover-page .series-card.c4 .series-links a:hover { border-bottom-color: #ef9eb4; }
+body.cover-page .series-card .series-here {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: #f0c27a;
+}
+body.cover-page .series-card.current {
+    border-color: rgba(240, 194, 122, 0.5);
+    background: rgba(40, 34, 20, 0.5);
+}
+
+body.cover-page .teaches-section { padding: 3rem 0 2rem; }
+
+body.cover-page .teach-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+body.cover-page .teach-item {
+    background: rgba(16, 30, 48, 0.5);
+    border: 1px solid rgba(150, 200, 235, 0.1);
+    border-radius: 10px;
+    padding: 1.15rem 1.1rem;
+}
+
+body.cover-page .teach-item .teach-glyph {
+    font-size: 1.25rem;
+    line-height: 1;
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #7fd0ec;
+}
+
+body.cover-page .teach-item h3 {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #dfeaf4;
+    margin: 0 0 0.45rem;
+}
+
+body.cover-page .teach-item p {
+    font-size: 0.95rem;
+    color: rgba(220, 229, 238, 0.68);
+    line-height: 1.5;
+    margin: 0;
+}
+
+body.cover-page .series-cta {
+    text-align: center;
+    margin-top: 1.6rem;
+    font-size: 1rem;
+    color: rgba(220, 229, 238, 0.7);
+}
+
+body.cover-page footer.cover-footer {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2.5rem 1.5rem 2.2rem;
+    margin-top: 2rem;
+    border-top: 1px solid rgba(150, 200, 235, 0.12);
+    color: rgba(220, 229, 238, 0.45);
+    font-size: 0.9rem;
+    background: transparent;
+}
+body.cover-page footer.cover-footer p { margin: 0 0 0.3rem; text-align: center; }
+body.cover-page footer.cover-footer .footer-title {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    color: rgba(220, 229, 238, 0.55);
+}
+body.cover-page footer.cover-footer a {
+    color: rgba(150, 200, 235, 0.75);
+    text-decoration: none;
+}
+body.cover-page footer.cover-footer a:hover { color: #aedcf5; }
 </style>
 </head>
-<body>
+<body class="cover-page">
 
-<nav>
-  <div class="wrap">
-    <div class="brand">Building <span>Tabular AI</span></div>
-    <a class="nl" href="#about">About</a>
-    <a class="nl" href="#parts">Contents</a>
-    <a class="nl" href="#audience">Who it's for</a>
-    <a class="nl" href="#stack">Stack</a>
-    <a class="btn" href="building_tabular_ai_book_plan.md">Full plan</a>
-  </div>
-</nav>
+<div class="cover-wrap">
 
 <header class="hero">
-  <div class="wrap">
-    <div>
-      <div class="kicker">Hands-On AI Science Series</div>
-      <h1>Building Tabular AI</h1>
-      <p class="sub">From structured data to decision intelligence — the scientific and engineering depth usually reserved for deep learning, applied to the data that actually runs the world.</p>
-      <div class="cta">
-        <a class="btn" href="#parts">Explore the contents</a>
-        <a class="btn ghost" href="building_tabular_ai_book_plan.md">Read the full plan</a>
-      </div>
-      <div class="stats">
-        <div><b>10</b>Parts</div>
-        <div><b>50</b>Chapters</div>
-        <div><b>260+</b>Sections</div>
-        <div><b>50</b>Hands-on labs</div>
-        <div><b>1</b>Capstone</div>
-      </div>
-    </div>
-    <div class="coverwrap">
-      <img class="cover" src="assets/book-cover.jpg" alt="Building Tabular AI book cover"
-           onerror="this.outerHTML='&lt;div class=\'cover fallback\'&gt;&lt;div class=k&gt;Hands-On AI Science Series&lt;/div&gt;&lt;h3&gt;Building Tabular AI&lt;/h3&gt;&lt;p&gt;From Structured Data to Decision Intelligence&lt;/p&gt;&lt;/div&gt;'">
-    </div>
-  </div>
+<span class="edition-pill">Hands-On AI Science Series &#183; In Development 2026</span>
+<div class="cover-image-wrapper"><img alt="Book cover: a luminous data-table grid rising through a wireframe network and a decision tree into a photorealistic owl, with the title Building Tabular AI, From Structured Data to Decision Intelligence" class="cover-image" height="2560" src="assets/book-cover.jpg" width="1600"/></div>
+<h1 class="cover-title">Building Tabular AI
+<span class="title-arc">From Structured Data to Decision Intelligence</span></h1>
+<p class="cover-subtitle">A practitioner's guide to tabular modeling, feature engineering, gradient boosting, deep tabular learning, causal inference, and decision intelligence.</p>
+<div aria-hidden="true" class="cover-separator"><span>&#10022;</span></div>
+<p class="cover-authors">
+<span class="name">Alexander (Sasha) Apartsin, Ph.D.</span>
+<span class="amp">&amp;</span>
+<span class="name">Yehudit Aperstein, Ph.D.</span>
+</p>
+<p class="cover-promise">Structured data is the substrate most deployed AI actually runs on: transactions, claims, customers, patients, loans, and the decisions made from them. This book is one connected journey through the theory, models, and engineering of tabular AI. It starts with the foundations of tables, targets, and leakage-safe validation, builds through linear models, gradient boosting, and deep tabular learning, then moves into imbalance and risk, explainability, causal inference, and decision optimization, before closing with the privacy, monitoring, and deployment concerns that govern real systems.</p>
+<nav aria-label="Primary" class="cover-cta">
+<a class="btn-start" href="building_tabular_ai_book_plan.md">Read the Plan</a>
+<a class="btn-contents" href="#parts">Contents</a>
+</nav>
+<div class="cover-meta">
+<span>10 parts</span>
+<span>50 chapters</span>
+<span>260+ sections</span>
+<span>50 hands-on labs &amp; a capstone</span>
+</div>
 </header>
 
-<section id="about">
-  <div class="wrap">
-    <div class="kicker">The thesis</div>
-    <h2>Structured data is the dominant industrial AI substrate</h2>
-    <p class="lead">While language, vision, and audio attract the frontier attention, most deployed AI systems still run on rows and columns: transactions, claims, customers, patients, loans, experiments, and decisions. <b>Tabular intelligence</b> is the ability to convert structured records into reliable decisions under leakage, bias, shift, missingness, constraints, and human consequences. This book is organized around five verbs.</p>
-    <div class="verbs">
-      <div class="verb"><div class="n">01</div><h3>Shape</h3><p>Tables, entities, keys, time, joins, and feature construction.</p></div>
-      <div class="verb"><div class="n">02</div><h3>Predict</h3><p>Calibrated models from linear baselines to boosting and deep learning.</p></div>
-      <div class="verb"><div class="n">03</div><h3>Explain</h3><p>Diagnose, interpret, and audit model behavior.</p></div>
-      <div class="verb"><div class="n">04</div><h3>Decide</h3><p>Turn predictions into actions, policies, experiments, and interventions.</p></div>
-      <div class="verb"><div class="n">05</div><h3>Operate</h3><p>Deploy, monitor, govern, and improve in real organizations.</p></div>
-    </div>
-  </div>
+<section aria-labelledby="parts-heading" class="parts-section" id="parts">
+<h2 class="cover-section-title" id="parts-heading">The Ten-Part Arc</h2>
+<p class="cover-section-sub">Each part stands on the one before it; together they span the full craft of turning structured records into reliable decisions.</p>
+<div class="part-grid">
+
+<div class="part-card static c1">
+<span class="part-roman">I</span>
+<h3>Foundations of Structured Data Intelligence</h3>
+<p>Tables, schemas, and keys; data quality and missingness; target and label engineering; and the leakage-safe validation every honest result depends on.</p>
+<span class="part-count">5 chapters &#183; 5 labs</span>
+</div>
+
+<div class="part-card static c2">
+<span class="part-roman">II</span>
+<h3>Statistical &amp; Machine Learning Foundations</h3>
+<p>The statistical spine: exploratory analysis, linear and generalized linear models, trees and ensembles, and the gradient boosting that remains tabular AI's baseline to beat.</p>
+<span class="part-count">5 chapters &#183; 5 labs</span>
+</div>
+
+<div class="part-card static c3">
+<span class="part-roman">III</span>
+<h3>Feature Engineering &amp; Representation</h3>
+<p>The central craft: numeric and categorical encodings, time and event aggregation, point-in-time correctness, external and embedding features, and reusable feature stores.</p>
+<span class="part-count">5 chapters &#183; 5 labs</span>
+</div>
+
+<div class="part-card static c4">
+<span class="part-roman">IV</span>
+<h3>Advanced Tabular Modeling</h3>
+<p>The frontier beyond boosting: neural tabular networks, relational and graph-enhanced learning, AutoML and hyperparameter search, and the emerging idea of tabular foundation models.</p>
+<span class="part-count">5 chapters &#183; 5 labs</span>
+</div>
+
+<div class="part-card static c1">
+<span class="part-roman">V</span>
+<h3>Imbalance, Rare Events, Risk &amp; Anomaly</h3>
+<p>The problems that dominate deployment: class imbalance, fraud and abuse, credit and risk scoring, anomaly detection, and survival and time-to-event modeling.</p>
+<span class="part-count">5 chapters &#183; 5 labs</span>
+</div>
+
+<div class="part-card static c2">
+<span class="part-roman">VI</span>
+<h3>Explainability, Debugging &amp; Trust</h3>
+<p>Making models understandable enough for high-stakes use: PDP, ICE, and SHAP; counterfactuals and recourse; error analysis; fairness; and governance.</p>
+<span class="part-count">5 chapters &#183; 5 labs</span>
+</div>
+
+<div class="part-card static c3">
+<span class="part-roman">VII</span>
+<h3>Causal Inference &amp; Decision Intelligence</h3>
+<p>Beyond prediction into decisions: causal graphs, A/B testing, observational causal inference, uplift modeling, and optimizing actions under real constraints.</p>
+<span class="part-count">5 chapters &#183; 5 labs</span>
+</div>
+
+<div class="part-card static c4">
+<span class="part-roman">VIII</span>
+<h3>Synthetic Data, Privacy &amp; Data-Centric AI</h3>
+<p>Improving the data itself: data-centric methods, synthetic tabular generation, privacy-preserving learning, and LLM-assisted tabular workflows.</p>
+<span class="part-count">4 chapters &#183; 4 labs</span>
+</div>
+
+<div class="part-card static c1">
+<span class="part-roman">IX</span>
+<h3>Deployment &amp; Operations</h3>
+<p>Turning models into reliable systems: production scoring architecture, drift monitoring, continuous training and MLOps, human-in-the-loop review, cost and reliability.</p>
+<span class="part-count">5 chapters &#183; 5 labs</span>
+</div>
+
+<div class="part-card static c2">
+<span class="part-roman">X</span>
+<h3>Applications &amp; Future Directions</h3>
+<p>The field synthesized across finance, healthcare, retail, and operations, the research frontier, and an end-to-end decision-intelligence capstone.</p>
+<span class="part-count">6 chapters &#183; 6 labs</span>
+</div>
+
+</div>
 </section>
 
-<section id="build">
-  <div class="wrap">
-    <div class="kicker">Hands-on</div>
-    <h2>What you'll build</h2>
-    <p class="lead">Every chapter ships with a lab. Across the book you assemble a complete decision-intelligence toolkit.</p>
-    <div class="build">
-      <div>A reproducible tabular ML pipeline</div>
-      <div>Leakage detectors &amp; time-aware validation</div>
-      <div>Feature engineering &amp; a feature store</div>
-      <div>Linear, tree, boosting &amp; neural tabular models</div>
-      <div>Calibrated risk-scoring systems</div>
-      <div>PDP / ICE / SHAP / counterfactual dashboards</div>
-      <div>Causal inference &amp; uplift workflows</div>
-      <div>Fraud, churn, credit &amp; health case studies</div>
-      <div>Synthetic tabular data generators</div>
-      <div>Drift, quality, fairness &amp; calibration monitoring</div>
-      <div>A production tabular scoring API</div>
-      <div>An end-to-end decision-intelligence capstone</div>
-    </div>
-  </div>
+<section aria-labelledby="teaches-heading" class="teaches-section">
+<h2 class="cover-section-title" id="teaches-heading">How This Book Teaches</h2>
+<p class="cover-section-sub">Five habits, kept in every chapter from the first join to the final deployed decision.</p>
+<div class="teach-grid">
+
+<div class="teach-item">
+<span aria-hidden="true" class="teach-glyph">&#9881;</span>
+<h3>Leakage-Safe by Default</h3>
+<p>Time-aware and entity-aware splits, point-in-time features, and explicit leakage detectors run through every chapter, because an optimistic split is the most common way tabular results lie.</p>
+</div>
+
+<div class="teach-item">
+<span aria-hidden="true" class="teach-glyph">&#9889;</span>
+<h3>Strong Baselines First</h3>
+<p>Regularized linear models and gradient boosting come before deep and graph models, so you always know what a new method actually has to beat.</p>
+</div>
+
+<div class="teach-item">
+<span aria-hidden="true" class="teach-glyph">&#9998;</span>
+<h3>A Callout System</h3>
+<p>Pitfalls, math asides, real industry examples, and cross-references are typeset as distinct boxes, so you can read deep or skim fast and never miss a trap.</p>
+</div>
+
+<div class="teach-item">
+<span aria-hidden="true" class="teach-glyph">&#9654;</span>
+<h3>Exercises &amp; Labs</h3>
+<p>Each chapter closes with a hands-on lab on real datasets (credit, fraud, churn, clinical), from quick checks to portfolio-ready projects.</p>
+</div>
+
+<div class="teach-item">
+<span aria-hidden="true" class="teach-glyph">&#8634;</span>
+<h3>Prediction Becomes Decision</h3>
+<p>Every model connects to a cost matrix, threshold, or policy; the book measures utility and decision quality, not accuracy in the abstract.</p>
+</div>
+
+</div>
 </section>
 
-<section id="parts">
-  <div class="wrap">
-    <div class="kicker">The map</div>
-    <h2>Ten parts, fifty chapters</h2>
-    <div class="parts">
-      <div class="part" data-n="I"><div class="pk">Part I</div><h3>Foundations of Structured Data Intelligence</h3>
-        <ul><li>Tables, schemas &amp; relational structure</li><li>Data quality, missingness &amp; cleaning</li><li>Target definition &amp; label engineering</li><li>Validation, splitting &amp; leakage</li></ul></div>
-      <div class="part" data-n="II"><div class="pk">Part II</div><h3>Statistical &amp; ML Foundations</h3>
-        <ul><li>EDA for tabular AI</li><li>Linear &amp; generalized linear models</li><li>Trees, forests &amp; ensembles</li><li>Gradient boosting machines</li></ul></div>
-      <div class="part" data-n="III"><div class="pk">Part III</div><h3>Feature Engineering &amp; Representation</h3>
-        <ul><li>Numeric &amp; categorical features</li><li>Time, events &amp; aggregation</li><li>Text/image/external features</li><li>Feature stores &amp; reusable pipelines</li></ul></div>
-      <div class="part" data-n="IV"><div class="pk">Part IV</div><h3>Advanced Tabular Modeling</h3>
-        <ul><li>Neural networks for tables</li><li>Relational &amp; graph-enhanced learning</li><li>AutoML &amp; hyperparameter optimization</li><li>Tabular foundation models</li></ul></div>
-      <div class="part" data-n="V"><div class="pk">Part V</div><h3>Imbalance, Risk &amp; Anomalies</h3>
-        <ul><li>Class imbalance &amp; rare events</li><li>Fraud &amp; abuse detection</li><li>Credit, risk &amp; scoring systems</li><li>Anomaly &amp; survival modeling</li></ul></div>
-      <div class="part" data-n="VI"><div class="pk">Part VI</div><h3>Explainability, Debugging &amp; Trust</h3>
-        <ul><li>Interpreting tabular models</li><li>Counterfactuals &amp; recourse</li><li>Error analysis &amp; fairness</li><li>Model cards &amp; governance</li></ul></div>
-      <div class="part" data-n="VII"><div class="pk">Part VII</div><h3>Causal Inference &amp; Decision Intelligence</h3>
-        <ul><li>Prediction is not causation</li><li>A/B testing &amp; experimentation</li><li>Observational causal inference</li><li>Uplift &amp; decision optimization</li></ul></div>
-      <div class="part" data-n="VIII"><div class="pk">Part VIII</div><h3>Synthetic Data, Privacy &amp; Data-Centric AI</h3>
-        <ul><li>Data-centric tabular AI</li><li>Synthetic tabular data</li><li>Privacy-preserving learning</li><li>LLMs for tabular workflows</li></ul></div>
-      <div class="part" data-n="IX"><div class="pk">Part IX</div><h3>Deployment &amp; Operations</h3>
-        <ul><li>Production architecture</li><li>Drift monitoring</li><li>Continuous training &amp; MLOps</li><li>Human-in-the-loop, cost &amp; reliability</li></ul></div>
-      <div class="part" data-n="X"><div class="pk">Part X</div><h3>Applications &amp; Future Directions</h3>
-        <ul><li>Finance, healthcare, retail &amp; operations</li><li>Frontier research in tabular AI</li><li>Capstone: end-to-end decision system</li></ul></div>
-    </div>
-  </div>
+<section aria-labelledby="series-heading" class="series-section">
+<h2 class="cover-section-title" id="series-heading">The Hands-On AI Science Series</h2>
+<p class="cover-section-sub">Building Tabular AI is one of the connected books in the series, each a deep, build-it-yourself guide to a major field of AI.</p>
+<p class="cover-promise" style="margin-top:0;">Hands-On AI Science is a series of in-depth guides to the major fields of artificial intelligence. Every book goes deep into the theory, models, and internals, covering the classical foundations and the most recent ideas, then shows you how to build each one in Python with the modern libraries and tools that get the job done. The writing stays plain and light (illustrations, analogies, mental models, worked examples, and a little fun) without trading away rigor or coverage. Each volume is self-contained and complete enough to anchor a full course on its subject.</p>
+<div class="part-grid">
+
+<div class="part-card series-card current c2">
+<h3>Building Tabular AI</h3>
+<p class="series-arc">From Structured Data to Decision Intelligence.</p>
+<span class="series-here">You are here</span>
+</div>
+
+<div class="part-card series-card c1">
+<h3>Building Language AI</h3>
+<p class="series-arc">From Tokens to Agents.</p>
+<span class="series-links"><a href="https://llmbook.apartsin.com" rel="noopener" target="_blank">Read online</a></span>
+</div>
+
+<div class="part-card series-card c2">
+<h3>Building Vision AI</h3>
+<p class="series-arc">From Pixels to Generative Models.</p>
+<span class="series-links"><a href="https://visionbook.apartsin.com" rel="noopener" target="_blank">Read online</a></span>
+</div>
+
+<div class="part-card series-card c3">
+<h3>Building Temporal AI</h3>
+<p class="series-arc">From Forecasting to Sequential Decision Making.</p>
+<span class="series-links"><a href="https://temporalbook.apartsin.com" rel="noopener" target="_blank">Read online</a></span>
+</div>
+
+<div class="part-card series-card c4">
+<h3>Building Scalable AI</h3>
+<p class="series-arc">From Big Data Algorithms to Distributed Intelligence.</p>
+<span class="series-links"><a href="https://scalablebook.apartsin.com" rel="noopener" target="_blank">Read online</a></span>
+</div>
+
+<div class="part-card series-card c1">
+<h3>Building Embodied AI</h3>
+<p class="series-arc">From Perception to Autonomous Action.</p>
+<span class="series-links"><a href="https://embodiedbook.apartsin.com" rel="noopener" target="_blank">Read online</a></span>
+</div>
+
+<div class="part-card series-card c2">
+<h3>Building Agentic AI</h3>
+<p class="series-arc">From Goals to Autonomous Systems.</p>
+<span class="series-links"><a href="https://agenticbook.apartsin.com" rel="noopener" target="_blank">Read online</a></span>
+</div>
+
+<div class="part-card series-card c3">
+<h3>Building Discovery AI</h3>
+<p class="series-arc">From Vibe Coding to Autonomous Science.</p>
+<span class="series-links"><a href="https://discoverybook.apartsin.com" rel="noopener" target="_blank">Read online</a></span>
+</div>
+
+<div class="part-card series-card c4">
+<h3>Building Neuromorphic AI</h3>
+<p class="series-arc">From Spiking Neurons to Edge Intelligence.</p>
+<span class="series-links"><a href="https://neuromorphicbook.apartsin.com" rel="noopener" target="_blank">Read online</a></span>
+</div>
+
+<div class="part-card series-card c1">
+<h3>Building Quantum AI</h3>
+<p class="series-arc">From Qubits to Quantum Machine Learning.</p>
+<span class="series-links"><a href="https://quantumbook.apartsin.com" rel="noopener" target="_blank">Read online</a></span>
+</div>
+
+</div>
+<p class="series-cta">Explore the full <a href="building_tabular_ai_book_plan.md">book plan</a> or view the project <a href="https://github.com/apartsin/tabular-ai-book" rel="noopener" target="_blank">on GitHub</a>.</p>
 </section>
 
-<section id="audience">
-  <div class="wrap">
-    <div class="kicker">Who it's for</div>
-    <h2>Reading paths</h2>
-    <p class="lead">For advanced students, applied ML engineers, data scientists, analytics engineers, and risk / fraud / health / finance practitioners. Prerequisites: Python, pandas/SQL basics, probability, statistics, and ML fundamentals.</p>
-    <div class="paths">
-      <div class="path"><h4>Applied ML engineer</h4><p>Parts I, II, III, IV, VIII, IX</p></div>
-      <div class="path"><h4>Data science / product analytics</h4><p>Parts I, II, III, VI, VII</p></div>
-      <div class="path"><h4>Risk / fraud / finance</h4><p>Parts I, III, IV, V, VII, X</p></div>
-      <div class="path"><h4>Healthcare / regulated AI</h4><p>Parts I, III, V, VIII, IX, X</p></div>
-    </div>
-  </div>
-</section>
+</div>
 
-<section id="stack">
-  <div class="wrap">
-    <div class="kicker">The toolchain</div>
-    <h2>Runs on a modern, open stack</h2>
-    <p class="lead">Practical, reproducible, and production-oriented — the same tools deployed teams actually use.</p>
-    <div class="chips">
-      <span class="chip">Python</span><span class="chip">pandas</span><span class="chip">Polars</span><span class="chip">DuckDB</span>
-      <span class="chip">SQL</span><span class="chip">scikit-learn</span><span class="chip">statsmodels</span><span class="chip">XGBoost</span>
-      <span class="chip">LightGBM</span><span class="chip">CatBoost</span><span class="chip">PyTorch</span><span class="chip">pytorch-tabular</span>
-      <span class="chip">Optuna</span><span class="chip">MLflow / W&amp;B</span><span class="chip">Great Expectations</span><span class="chip">Evidently</span>
-      <span class="chip">Feast</span><span class="chip">SHAP</span><span class="chip">DoWhy</span><span class="chip">EconML</span>
-      <span class="chip">causalml</span><span class="chip">SDV</span><span class="chip">FastAPI</span><span class="chip">Streamlit / Gradio</span>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div>
-      <span class="badge">Work in progress</span>
-      &nbsp; Building Tabular AI · Hands-On AI Science Series
-    </div>
-    <div>
-      <a href="building_tabular_ai_book_plan.md">Book plan</a> ·
-      <a href="https://github.com/apartsin/tabular-ai-book">GitHub</a>
-    </div>
-  </div>
+<footer class="cover-footer">
+<p class="footer-title">Building Tabular AI: From Structured Data to Decision Intelligence</p>
+<p>&#169; 2026 Alexander Apartsin &amp; Yehudit Aperstein &#183; <a href="building_tabular_ai_book_plan.md">Book plan</a> &#183; <a href="https://github.com/apartsin/tabular-ai-book" rel="noopener" target="_blank">GitHub</a></p>
 </footer>
 
 </body>
