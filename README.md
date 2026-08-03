@@ -14,7 +14,7 @@ organized around five verbs: **Shape → Predict → Explain → Decide → Oper
 ## 🌐 Landing page
 
 The book's landing page is published via GitHub Pages:
-**https://apartsin.github.io/tabular-ai-book/**
+**https://tabularbook.apartsin.com/**
 
 ## 📖 Scope
 
