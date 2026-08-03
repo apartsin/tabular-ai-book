@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building Tabular AI — From Structured Data to Decision Intelligence</title>
+<meta name="description" content="Building Tabular AI: a hands-on book giving structured data the scientific and engineering depth usually reserved for deep learning. 10 parts, 50 chapters, labs, and an end-to-end capstone.">
+<meta property="og:title" content="Building Tabular AI">
+<meta property="og:description" content="From Structured Data to Decision Intelligence — 10 parts, 50 chapters, hands-on labs, and a capstone.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/cover.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230e1630'/%3E%3Cg fill='none' stroke='%2338e0c8' stroke-width='6'%3E%3Crect x='22' y='22' width='56' height='56' rx='6'/%3E%3Cline x1='22' y1='42' x2='78' y2='42'/%3E%3Cline x1='22' y1='60' x2='78' y2='60'/%3E%3Cline x1='45' y1='22' x2='45' y2='78'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0a1020; --bg2:#0e1630; --panel:#131d3a; --panel2:#182348;
+    --ink:#eaf0ff; --muted:#9fb0d6; --line:#26335f;
+    --teal:#38e0c8; --amber:#f6c453; --indigo:#7c8cff; --violet:#a879ff;
+    --maxw:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--teal); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px}
+  h1,h2,h3{line-height:1.15; margin:0 0 .4em}
+  h2{font-size:clamp(1.5rem,3.2vw,2.1rem)}
+  .kicker{letter-spacing:.22em; text-transform:uppercase; font-size:.72rem; font-weight:700; color:var(--amber)}
+
+  /* Nav */
+  nav{position:sticky; top:0; z-index:50; backdrop-filter:blur(10px);
+    background:rgba(10,16,32,.72); border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex; align-items:center; gap:22px; height:60px}
+  nav .brand{font-weight:800; letter-spacing:.02em; color:var(--ink); margin-right:auto}
+  nav .brand span{color:var(--teal)}
+  nav a.nl{color:var(--muted); font-size:.9rem}
+  nav a.nl:hover{color:var(--ink); text-decoration:none}
+  .btn{display:inline-block; padding:.6em 1.15em; border-radius:10px; font-weight:700; font-size:.9rem;
+    background:linear-gradient(135deg,var(--teal),var(--indigo)); color:#06122a; border:0; cursor:pointer}
+  .btn:hover{text-decoration:none; filter:brightness(1.07)}
+  .btn.ghost{background:transparent; color:var(--ink); border:1px solid var(--line)}
+  @media(max-width:760px){nav a.nl{display:none}}
+
+  /* Hero */
+  header.hero{position:relative; overflow:hidden;
+    background:
+      radial-gradient(1000px 500px at 78% -10%, rgba(124,140,255,.28), transparent 60%),
+      radial-gradient(800px 480px at 8% 30%, rgba(56,224,200,.16), transparent 60%),
+      linear-gradient(180deg,var(--bg2),var(--bg));
+    border-bottom:1px solid var(--line)}
+  .hero .wrap{display:grid; grid-template-columns:1.15fr .85fr; gap:40px; align-items:center;
+    padding:64px 24px 72px}
+  .hero h1{font-size:clamp(2.1rem,5vw,3.5rem); font-weight:850; letter-spacing:-.02em;
+    background:linear-gradient(120deg,#fff,#cfe0ff 55%,var(--teal)); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .hero .sub{font-size:clamp(1.05rem,2vw,1.3rem); color:var(--muted); max-width:34ch; margin:.6em 0 1.4em}
+  .hero .cta{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:26px}
+  .hero .stats{display:flex; gap:26px; flex-wrap:wrap; color:var(--muted); font-size:.86rem}
+  .hero .stats b{display:block; font-size:1.5rem; color:var(--ink); font-weight:800; line-height:1}
+  .coverwrap{justify-self:center; perspective:1400px}
+  .cover{width:min(330px,72vw); border-radius:14px; display:block;
+    box-shadow:0 30px 70px -20px rgba(0,0,0,.75), 0 0 0 1px var(--line);
+    transform:rotateY(-16deg) rotateX(4deg); transition:transform .5s ease}
+  .coverwrap:hover .cover{transform:rotateY(-6deg) rotateX(2deg)}
+  .cover.fallback{aspect-ratio:3/4; background:
+      radial-gradient(600px 300px at 70% 0%, rgba(124,140,255,.35), transparent 60%),
+      linear-gradient(160deg,#0e1630,#182348); display:flex; flex-direction:column;
+      justify-content:center; padding:32px; text-align:center}
+  .cover.fallback .k{color:var(--amber); letter-spacing:.2em; font-size:.6rem; text-transform:uppercase; font-weight:700}
+  .cover.fallback h3{font-size:1.8rem; margin:.4em 0; font-weight:850}
+  .cover.fallback p{color:var(--muted); font-size:.85rem}
+  @media(max-width:860px){.hero .wrap{grid-template-columns:1fr; text-align:center}
+    .hero .sub{margin-inline:auto} .hero .cta,.hero .stats{justify-content:center}
+    .coverwrap{order:-1; margin-bottom:8px}}
+
+  /* Sections */
+  section{padding:64px 0; border-bottom:1px solid var(--line)}
+  .lead{color:var(--muted); max-width:64ch; font-size:1.06rem}
+
+  /* Verbs */
+  .verbs{display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin-top:34px}
+  .verb{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px 16px}
+  .verb .n{font-size:.7rem; color:var(--amber); font-weight:700; letter-spacing:.12em}
+  .verb h3{font-size:1.15rem; margin:.35em 0 .3em; color:var(--teal)}
+  .verb p{color:var(--muted); font-size:.85rem; margin:0}
+  @media(max-width:860px){.verbs{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.verbs{grid-template-columns:1fr}}
+
+  /* Build list */
+  .build{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:26px}
+  .build div{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:13px 15px;
+    font-size:.9rem; color:#d6e0ff; display:flex; gap:10px; align-items:flex-start}
+  .build div::before{content:"▸"; color:var(--teal); font-weight:800}
+  @media(max-width:860px){.build{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.build{grid-template-columns:1fr}}
+
+  /* Parts grid */
+  .parts{display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin-top:34px}
+  .part{background:linear-gradient(160deg,var(--panel),var(--panel2)); border:1px solid var(--line);
+    border-radius:14px; padding:20px 22px; position:relative; overflow:hidden}
+  .part::after{content:attr(data-n); position:absolute; right:14px; top:6px; font-size:3.4rem; font-weight:850;
+    color:rgba(124,140,255,.12); line-height:1}
+  .part .pk{font-size:.7rem; letter-spacing:.14em; color:var(--amber); font-weight:700; text-transform:uppercase}
+  .part h3{font-size:1.12rem; margin:.3em 0 .5em}
+  .part ul{margin:0; padding-left:1.1em; color:var(--muted); font-size:.85rem}
+  .part ul li{margin:.15em 0}
+  @media(max-width:760px){.parts{grid-template-columns:1fr}}
+
+  /* Audience / paths */
+  .paths{display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:26px}
+  .path{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 18px}
+  .path h4{margin:0 0 .3em; color:var(--teal); font-size:1rem}
+  .path p{margin:0; color:var(--muted); font-size:.85rem}
+  @media(max-width:640px){.paths{grid-template-columns:1fr}}
+
+  /* Stack chips */
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:22px}
+  .chip{font-size:.78rem; color:#cfe0ff; background:var(--panel); border:1px solid var(--line);
+    padding:.4em .8em; border-radius:999px}
+
+  footer{padding:44px 0 60px; color:var(--muted); font-size:.86rem}
+  footer .wrap{display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; align-items:center}
+  .badge{display:inline-block; font-size:.72rem; color:var(--amber); border:1px solid var(--line);
+    padding:.3em .7em; border-radius:999px; background:var(--panel)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">Building <span>Tabular AI</span></div>
+    <a class="nl" href="#about">About</a>
+    <a class="nl" href="#parts">Contents</a>
+    <a class="nl" href="#audience">Who it's for</a>
+    <a class="nl" href="#stack">Stack</a>
+    <a class="btn" href="building_tabular_ai_book_plan.md">Full plan</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="kicker">Hands-On AI Science Series</div>
+      <h1>Building Tabular AI</h1>
+      <p class="sub">From structured data to decision intelligence — the scientific and engineering depth usually reserved for deep learning, applied to the data that actually runs the world.</p>
+      <div class="cta">
+        <a class="btn" href="#parts">Explore the contents</a>
+        <a class="btn ghost" href="building_tabular_ai_book_plan.md">Read the full plan</a>
+      </div>
+      <div class="stats">
+        <div><b>10</b>Parts</div>
+        <div><b>50</b>Chapters</div>
+        <div><b>260+</b>Sections</div>
+        <div><b>50</b>Hands-on labs</div>
+        <div><b>1</b>Capstone</div>
+      </div>
+    </div>
+    <div class="coverwrap">
+      <img class="cover" src="assets/cover.png" alt="Building Tabular AI book cover"
+           onerror="this.outerHTML='&lt;div class=\'cover fallback\'&gt;&lt;div class=k&gt;Hands-On AI Science Series&lt;/div&gt;&lt;h3&gt;Building Tabular AI&lt;/h3&gt;&lt;p&gt;From Structured Data to Decision Intelligence&lt;/p&gt;&lt;/div&gt;'">
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="kicker">The thesis</div>
+    <h2>Structured data is the dominant industrial AI substrate</h2>
+    <p class="lead">While language, vision, and audio attract the frontier attention, most deployed AI systems still run on rows and columns: transactions, claims, customers, patients, loans, experiments, and decisions. <b>Tabular intelligence</b> is the ability to convert structured records into reliable decisions under leakage, bias, shift, missingness, constraints, and human consequences. This book is organized around five verbs.</p>
+    <div class="verbs">
+      <div class="verb"><div class="n">01</div><h3>Shape</h3><p>Tables, entities, keys, time, joins, and feature construction.</p></div>
+      <div class="verb"><div class="n">02</div><h3>Predict</h3><p>Calibrated models from linear baselines to boosting and deep learning.</p></div>
+      <div class="verb"><div class="n">03</div><h3>Explain</h3><p>Diagnose, interpret, and audit model behavior.</p></div>
+      <div class="verb"><div class="n">04</div><h3>Decide</h3><p>Turn predictions into actions, policies, experiments, and interventions.</p></div>
+      <div class="verb"><div class="n">05</div><h3>Operate</h3><p>Deploy, monitor, govern, and improve in real organizations.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="build">
+  <div class="wrap">
+    <div class="kicker">Hands-on</div>
+    <h2>What you'll build</h2>
+    <p class="lead">Every chapter ships with a lab. Across the book you assemble a complete decision-intelligence toolkit.</p>
+    <div class="build">
+      <div>A reproducible tabular ML pipeline</div>
+      <div>Leakage detectors &amp; time-aware validation</div>
+      <div>Feature engineering &amp; a feature store</div>
+      <div>Linear, tree, boosting &amp; neural tabular models</div>
+      <div>Calibrated risk-scoring systems</div>
+      <div>PDP / ICE / SHAP / counterfactual dashboards</div>
+      <div>Causal inference &amp; uplift workflows</div>
+      <div>Fraud, churn, credit &amp; health case studies</div>
+      <div>Synthetic tabular data generators</div>
+      <div>Drift, quality, fairness &amp; calibration monitoring</div>
+      <div>A production tabular scoring API</div>
+      <div>An end-to-end decision-intelligence capstone</div>
+    </div>
+  </div>
+</section>
+
+<section id="parts">
+  <div class="wrap">
+    <div class="kicker">The map</div>
+    <h2>Ten parts, fifty chapters</h2>
+    <div class="parts">
+      <div class="part" data-n="I"><div class="pk">Part I</div><h3>Foundations of Structured Data Intelligence</h3>
+        <ul><li>Tables, schemas &amp; relational structure</li><li>Data quality, missingness &amp; cleaning</li><li>Target definition &amp; label engineering</li><li>Validation, splitting &amp; leakage</li></ul></div>
+      <div class="part" data-n="II"><div class="pk">Part II</div><h3>Statistical &amp; ML Foundations</h3>
+        <ul><li>EDA for tabular AI</li><li>Linear &amp; generalized linear models</li><li>Trees, forests &amp; ensembles</li><li>Gradient boosting machines</li></ul></div>
+      <div class="part" data-n="III"><div class="pk">Part III</div><h3>Feature Engineering &amp; Representation</h3>
+        <ul><li>Numeric &amp; categorical features</li><li>Time, events &amp; aggregation</li><li>Text/image/external features</li><li>Feature stores &amp; reusable pipelines</li></ul></div>
+      <div class="part" data-n="IV"><div class="pk">Part IV</div><h3>Advanced Tabular Modeling</h3>
+        <ul><li>Neural networks for tables</li><li>Relational &amp; graph-enhanced learning</li><li>AutoML &amp; hyperparameter optimization</li><li>Tabular foundation models</li></ul></div>
+      <div class="part" data-n="V"><div class="pk">Part V</div><h3>Imbalance, Risk &amp; Anomalies</h3>
+        <ul><li>Class imbalance &amp; rare events</li><li>Fraud &amp; abuse detection</li><li>Credit, risk &amp; scoring systems</li><li>Anomaly &amp; survival modeling</li></ul></div>
+      <div class="part" data-n="VI"><div class="pk">Part VI</div><h3>Explainability, Debugging &amp; Trust</h3>
+        <ul><li>Interpreting tabular models</li><li>Counterfactuals &amp; recourse</li><li>Error analysis &amp; fairness</li><li>Model cards &amp; governance</li></ul></div>
+      <div class="part" data-n="VII"><div class="pk">Part VII</div><h3>Causal Inference &amp; Decision Intelligence</h3>
+        <ul><li>Prediction is not causation</li><li>A/B testing &amp; experimentation</li><li>Observational causal inference</li><li>Uplift &amp; decision optimization</li></ul></div>
+      <div class="part" data-n="VIII"><div class="pk">Part VIII</div><h3>Synthetic Data, Privacy &amp; Data-Centric AI</h3>
+        <ul><li>Data-centric tabular AI</li><li>Synthetic tabular data</li><li>Privacy-preserving learning</li><li>LLMs for tabular workflows</li></ul></div>
+      <div class="part" data-n="IX"><div class="pk">Part IX</div><h3>Deployment &amp; Operations</h3>
+        <ul><li>Production architecture</li><li>Drift monitoring</li><li>Continuous training &amp; MLOps</li><li>Human-in-the-loop, cost &amp; reliability</li></ul></div>
+      <div class="part" data-n="X"><div class="pk">Part X</div><h3>Applications &amp; Future Directions</h3>
+        <ul><li>Finance, healthcare, retail &amp; operations</li><li>Frontier research in tabular AI</li><li>Capstone: end-to-end decision system</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="audience">
+  <div class="wrap">
+    <div class="kicker">Who it's for</div>
+    <h2>Reading paths</h2>
+    <p class="lead">For advanced students, applied ML engineers, data scientists, analytics engineers, and risk / fraud / health / finance practitioners. Prerequisites: Python, pandas/SQL basics, probability, statistics, and ML fundamentals.</p>
+    <div class="paths">
+      <div class="path"><h4>Applied ML engineer</h4><p>Parts I, II, III, IV, VIII, IX</p></div>
+      <div class="path"><h4>Data science / product analytics</h4><p>Parts I, II, III, VI, VII</p></div>
+      <div class="path"><h4>Risk / fraud / finance</h4><p>Parts I, III, IV, V, VII, X</p></div>
+      <div class="path"><h4>Healthcare / regulated AI</h4><p>Parts I, III, V, VIII, IX, X</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="kicker">The toolchain</div>
+    <h2>Runs on a modern, open stack</h2>
+    <p class="lead">Practical, reproducible, and production-oriented — the same tools deployed teams actually use.</p>
+    <div class="chips">
+      <span class="chip">Python</span><span class="chip">pandas</span><span class="chip">Polars</span><span class="chip">DuckDB</span>
+      <span class="chip">SQL</span><span class="chip">scikit-learn</span><span class="chip">statsmodels</span><span class="chip">XGBoost</span>
+      <span class="chip">LightGBM</span><span class="chip">CatBoost</span><span class="chip">PyTorch</span><span class="chip">pytorch-tabular</span>
+      <span class="chip">Optuna</span><span class="chip">MLflow / W&amp;B</span><span class="chip">Great Expectations</span><span class="chip">Evidently</span>
+      <span class="chip">Feast</span><span class="chip">SHAP</span><span class="chip">DoWhy</span><span class="chip">EconML</span>
+      <span class="chip">causalml</span><span class="chip">SDV</span><span class="chip">FastAPI</span><span class="chip">Streamlit / Gradio</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <span class="badge">Work in progress</span>
+      &nbsp; Building Tabular AI · Hands-On AI Science Series
+    </div>
+    <div>
+      <a href="building_tabular_ai_book_plan.md">Book plan</a> ·
+      <a href="https://github.com/apartsin/tabular-ai-book">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
