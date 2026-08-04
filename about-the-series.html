@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Detailed table of contents for Building Tabular AI: From Structured Data to Decision Intelligence." name="description"/>
+<title>About the Hands-On AI Science Series | Building Tabular AI</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2316213e'/%3E%3Cg fill='none' stroke='%23e94560' stroke-width='6'%3E%3Crect x='22' y='22' width='56' height='56' rx='6'/%3E%3Cline x1='22' y1='42' x2='78' y2='42'/%3E%3Cline x1='22' y1='60' x2='78' y2='60'/%3E%3Cline x1='45' y1='22' x2='45' y2='78'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#1b2330; --muted:#5a626c; --line:#e8ebf1; --accent:#e94560;
+  --band1:#16213e; --band2:#0f3460; --bg:#f6f7fb; --card:#ffffff;
+}
+*,*::before,*::after{ box-sizing:border-box; }
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.6;
+}
+a{ color:var(--accent); }
+.skip-link{ position:absolute; left:-999px; }
+.skip-link:focus{ left:1rem; top:1rem; background:#fff; padding:.5rem .8rem; border-radius:6px; z-index:99; }
+
+.chapter-header{
+  background:linear-gradient(135deg,var(--band1),var(--band2));
+  color:#fff; padding:2rem 1.5rem 2.3rem; text-align:center;
+}
+.header-nav{
+  max-width:1080px; margin:0 auto 1.4rem; display:flex; justify-content:space-between;
+  align-items:center; gap:1rem; font-size:.85rem;
+}
+.book-title-link{ color:#dbe6f5; text-decoration:none; font-weight:600; }
+.book-title-link:hover{ color:#fff; }
+.toc-link{ color:rgba(255,255,255,.82); display:inline-flex; align-items:center; gap:.4rem; }
+.toc-icon{ font-size:1rem; }
+.chapter-header h1{ font-family:Georgia,"Times New Roman",serif; font-size:clamp(2rem,4.6vw,2.8rem); margin:.2rem 0 .5rem; letter-spacing:.01em; }
+.chapter-header .chapter-subtitle{ color:rgba(255,255,255,.82); font-size:1.02rem; margin:.2rem auto; max-width:720px; }
+.chapter-header .chapter-subtitle.edition{ font-size:.82rem; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.6); margin-top:.6rem; }
+
+.toc-draft-note{ max-width:1080px; margin:1.25rem auto 0; padding:0 1.5rem; font-size:.82rem; color:var(--muted); text-align:center; }
+
+.toc-main{ max-width:1080px; margin:0 auto; padding:1.5rem; }
+
+.toc-part{ background:var(--card); border:1px solid var(--line); border-radius:14px; margin:1.4rem 0; overflow:hidden; box-shadow:0 2px 12px rgba(20,30,60,.05); }
+.toc-part-header{ background:linear-gradient(135deg,var(--band1),var(--band2)); color:#fff; padding:1.15rem 1.4rem; }
+.toc-part.toc-front-matter .toc-part-header{ background:linear-gradient(135deg,#334155,#475569); }
+.toc-part.toc-appendices .toc-part-header{ background:linear-gradient(135deg,#3a2f5c,#4a3a7a); }
+.toc-part-title{ font-family:Georgia,serif; font-size:clamp(1.15rem,2.4vw,1.4rem); margin:0; display:flex; flex-wrap:wrap; gap:.55rem; align-items:baseline; }
+.toc-part-prefix{ font-family:inherit; font-size:.72rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#8fb4e8; font-family:-apple-system,sans-serif; }
+.toc-part.toc-front-matter .toc-part-prefix,.toc-part.toc-appendices .toc-part-prefix{ color:#cbd5e1; }
+.toc-part-sep{ opacity:.4; }
+.toc-part-title a{ color:#fff; text-decoration:none; border-bottom:1px dotted rgba(255,255,255,.5); }
+.toc-part-title a:hover{ color:rgba(255,255,255,.85); }
+.toc-part-count{ display:block; margin-top:.45rem; font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; color:#9fc0ea; font-family:-apple-system,sans-serif; }
+.toc-part.toc-front-matter .toc-part-count,.toc-part.toc-appendices .toc-part-count{ color:#cbd5e1; }
+.toc-part-subtitle{ margin:.6rem 0 0; color:rgba(255,255,255,.85); font-size:.92rem; font-style:italic; font-family:Georgia,serif; max-width:820px; }
+
+.toc-chapter-list{ list-style:none; margin:0; padding:.5rem .7rem 1rem; }
+.toc-chapter{ padding:.7rem .8rem; border-top:1px solid var(--line); }
+.toc-chapter:first-child{ border-top:none; }
+.toc-chapter-head{ display:grid; grid-template-columns:2.3rem 1fr; gap:0 .75rem; align-items:start; }
+.toc-chapter-num{ font-family:Georgia,serif; font-weight:700; color:var(--accent); background:#fdeef1; border:1px solid #f6d6de; border-radius:8px; min-width:2.1rem; height:1.95rem; display:flex; align-items:center; justify-content:center; font-size:.82rem; margin-top:.1rem; }
+.toc-chapter-title{ font-family:Georgia,serif; font-weight:700; font-size:1.03rem; color:var(--ink); }
+.toc-chapter-subtitle{ display:block; font-size:.83rem; font-style:italic; color:var(--muted); margin-top:.18rem; line-height:1.45; }
+.toc-section-list{ list-style:none; margin:.55rem 0 .2rem 3.05rem; padding:0; }
+.toc-section-list li{ display:grid; grid-template-columns:2.7rem 1fr; align-items:baseline; font-size:.82rem; color:#3c4451; line-height:1.5; padding:.15rem 0; border-top:1px dotted var(--line); }
+.toc-section-list li:first-child{ border-top:none; }
+.toc-section-num{ font-weight:700; color:#9aa3b2; font-size:.73rem; }
+.toc-section-list li.lab{ font-style:italic; color:var(--muted); }
+.toc-section-list li.lab .toc-section-num{ color:var(--accent); font-style:normal; letter-spacing:.04em; }
+.capstone-options{ margin:.6rem 0 .2rem 3.05rem; font-size:.8rem; color:var(--muted); }
+.capstone-options b{ color:#3c4451; font-style:normal; }
+
+.toc-part.toc-capstone .toc-part-header{ background:linear-gradient(135deg,#5a1e34,#8e2a4a); }
+.toc-part.toc-capstone .toc-chapter-num{ color:#8e2a4a; background:#f8edf1; border-color:#ecd3dc; }
+
+footer.toc-footer{ text-align:center; padding:2.4rem 1.5rem 2.6rem; color:var(--muted); font-size:.85rem; border-top:1px solid var(--line); background:#fff; }
+footer.toc-footer a{ color:var(--band2); text-decoration:none; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="chapter-header">
+<nav class="header-nav">
+<a class="book-title-link" href="index.html">Building Tabular AI: From Structured Data to Decision Intelligence</a>
+<a class="toc-link" href="toc.html" title="Table of Contents"><span class="toc-icon">&#9776;</a> Contents</span>
+</nav>
+<h1>About the Hands-On AI Science Series</h1>
+<p class="chapter-subtitle">A practitioner's guide to tabular modeling, feature engineering, gradient boosting, deep tabular learning, causal inference, and decision intelligence.</p>
+<p class="chapter-subtitle edition">Hands-On AI Science Series &#183; In Development 2026</p>
+</header>
+<main class="toc-main" id="main-content">
+<p><em>Building Tabular AI</em> is part of <strong>Hands-On AI Science</strong>, a series that pairs serious depth with serious building.</p>
+<p>Most AI books pick a side. Some are reference manuals for an API or a library: handy this year, stale the next, and quiet about why anything works. Others are theory texts you admire but rarely run. Hands-On AI Science was created to be both at once: the science and the build, in one connected story.</p>
+<p>Each book in the series takes a single field of AI and develops it from first principles to the current research frontier. It treats the subject at graduate depth, with a real dive into the theories, models, and internals, and it aims to be complete, placing the classical foundations and the newest approaches side by side. Then it makes you build. Every core idea is implemented in plain Python, first in a small from-scratch version that exposes the mechanism, then with the modern libraries and tools that do the job quickly. That hands-on half is where the series gets its name.</p>
+<p>Depth need not be dense. The series explains in plain language and leans on illustrations, analogies, mental models, and step-by-step reasoning, with epigraphs and a light tone that make the books genuinely pleasant to read. Each volume is self-contained and structured to support a full undergraduate or graduate course, or a focused seminar on any one of its parts.</p>
+<h2>The Books in the Series</h2>
+<ul>
+<li><strong>Building Language AI</strong>: From Tokens to Agents. <a href="https://llmbook.apartsin.com" rel="noopener" target="_blank">llmbook.apartsin.com</a></li>
+<li><strong>Building Vision AI</strong>: From Pixels to Generative Models. <a href="https://visionbook.apartsin.com" rel="noopener" target="_blank">visionbook.apartsin.com</a></li>
+<li><strong>Building Scalable AI</strong>: From Big Data Algorithms to Distributed Intelligence. <a href="https://scalablebook.apartsin.com" rel="noopener" target="_blank">scalablebook.apartsin.com</a></li>
+<li><strong>Building Temporal AI</strong>: From Forecasting to Sequential Decision Making. <a href="https://temporalbook.apartsin.com" rel="noopener" target="_blank">temporalbook.apartsin.com</a></li>
+<li><strong>Building Embodied AI</strong>: From Perception to Autonomous Action. <a href="https://embodiedbook.apartsin.com" rel="noopener" target="_blank">embodiedbook.apartsin.com</a></li>
+<li><strong>Building Discovery AI</strong>: From Vibe Coding to Autonomous Science. <a href="https://discoverybook.apartsin.com" rel="noopener" target="_blank">discoverybook.apartsin.com</a></li>
+<li><strong>Building Neuromorphic AI</strong>: From Spiking Neurons to Edge Intelligence. <a href="https://neuromorphicbook.apartsin.com" rel="noopener" target="_blank">neuromorphicbook.apartsin.com</a></li>
+<li><strong>Building Sensory AI</strong>: Machine Perception of the Physical World. <a href="https://sensorbook.apartsin.com" rel="noopener" target="_blank">sensorbook.apartsin.com</a></li>
+<li><strong>Building Quantum AI</strong>: From Qubits to Quantum Machine Learning. <a href="https://quantumbook.apartsin.com" rel="noopener" target="_blank">quantumbook.apartsin.com</a></li>
+<li><strong>Building Agentic AI</strong>: From Goals to Autonomous Systems. <a href="https://agenticbook.apartsin.com" rel="noopener" target="_blank">agenticbook.apartsin.com</a></li>
+<li><strong>Building Tabular AI</strong>: From Structured Data to Decision Intelligence. <em>You are reading it.</em> <a href="index.html">tabularbook.apartsin.com</a></li>
+<li><strong>Building Audio AI</strong>: From Waveforms to Generative Sound. <a href="https://audiobook.apartsin.com" rel="noopener" target="_blank">audiobook.apartsin.com</a></li>
+</ul>
+<p style="margin-top:2rem;"><a href="index.html">Back to the cover</a> &#183; <a href="toc.html">Table of contents</a></p>
+</main>
+</body>
+</html>
