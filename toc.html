@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Detailed table of contents for Building Tabular AI: From Structured Data to Decision Intelligence." name="description"/>
+<title>Contents | Building Tabular AI: From Structured Data to Decision Intelligence</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2316213e'/%3E%3Cg fill='none' stroke='%23e94560' stroke-width='6'%3E%3Crect x='22' y='22' width='56' height='56' rx='6'/%3E%3Cline x1='22' y1='42' x2='78' y2='42'/%3E%3Cline x1='22' y1='60' x2='78' y2='60'/%3E%3Cline x1='45' y1='22' x2='45' y2='78'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#1b2330; --muted:#5a626c; --line:#e8ebf1; --accent:#e94560;
+  --band1:#16213e; --band2:#0f3460; --bg:#f6f7fb; --card:#ffffff;
+}
+*,*::before,*::after{ box-sizing:border-box; }
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.6;
+}
+a{ color:var(--accent); }
+.skip-link{ position:absolute; left:-999px; }
+.skip-link:focus{ left:1rem; top:1rem; background:#fff; padding:.5rem .8rem; border-radius:6px; z-index:99; }
+
+.chapter-header{
+  background:linear-gradient(135deg,var(--band1),var(--band2));
+  color:#fff; padding:2rem 1.5rem 2.3rem; text-align:center;
+}
+.header-nav{
+  max-width:1080px; margin:0 auto 1.4rem; display:flex; justify-content:space-between;
+  align-items:center; gap:1rem; font-size:.85rem;
+}
+.book-title-link{ color:#dbe6f5; text-decoration:none; font-weight:600; }
+.book-title-link:hover{ color:#fff; }
+.toc-link{ color:rgba(255,255,255,.82); display:inline-flex; align-items:center; gap:.4rem; }
+.toc-icon{ font-size:1rem; }
+.chapter-header h1{ font-family:Georgia,"Times New Roman",serif; font-size:clamp(2rem,4.6vw,2.8rem); margin:.2rem 0 .5rem; letter-spacing:.01em; }
+.chapter-header .chapter-subtitle{ color:rgba(255,255,255,.82); font-size:1.02rem; margin:.2rem auto; max-width:720px; }
+.chapter-header .chapter-subtitle.edition{ font-size:.82rem; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.6); margin-top:.6rem; }
+
+.toc-draft-note{ max-width:1080px; margin:1.25rem auto 0; padding:0 1.5rem; font-size:.82rem; color:var(--muted); text-align:center; }
+
+.toc-main{ max-width:1080px; margin:0 auto; padding:1.5rem; }
+
+.toc-part{ background:var(--card); border:1px solid var(--line); border-radius:14px; margin:1.4rem 0; overflow:hidden; box-shadow:0 2px 12px rgba(20,30,60,.05); }
+.toc-part-header{ background:linear-gradient(135deg,var(--band1),var(--band2)); color:#fff; padding:1.15rem 1.4rem; }
+.toc-part.toc-front-matter .toc-part-header{ background:linear-gradient(135deg,#334155,#475569); }
+.toc-part.toc-appendices .toc-part-header{ background:linear-gradient(135deg,#3a2f5c,#4a3a7a); }
+.toc-part-title{ font-family:Georgia,serif; font-size:clamp(1.15rem,2.4vw,1.4rem); margin:0; display:flex; flex-wrap:wrap; gap:.55rem; align-items:baseline; }
+.toc-part-prefix{ font-family:inherit; font-size:.72rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#8fb4e8; font-family:-apple-system,sans-serif; }
+.toc-part.toc-front-matter .toc-part-prefix,.toc-part.toc-appendices .toc-part-prefix{ color:#cbd5e1; }
+.toc-part-sep{ opacity:.4; }
+.toc-part-title a{ color:#fff; text-decoration:none; border-bottom:1px dotted rgba(255,255,255,.5); }
+.toc-part-title a:hover{ color:rgba(255,255,255,.85); }
+.toc-part-count{ display:block; margin-top:.45rem; font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; color:#9fc0ea; font-family:-apple-system,sans-serif; }
+.toc-part.toc-front-matter .toc-part-count,.toc-part.toc-appendices .toc-part-count{ color:#cbd5e1; }
+.toc-part-subtitle{ margin:.6rem 0 0; color:rgba(255,255,255,.85); font-size:.92rem; font-style:italic; font-family:Georgia,serif; max-width:820px; }
+
+.toc-chapter-list{ list-style:none; margin:0; padding:.5rem .7rem 1rem; }
+.toc-chapter{ padding:.7rem .8rem; border-top:1px solid var(--line); }
+.toc-chapter:first-child{ border-top:none; }
+.toc-chapter-head{ display:grid; grid-template-columns:2.3rem 1fr; gap:0 .75rem; align-items:start; }
+.toc-chapter-num{ font-family:Georgia,serif; font-weight:700; color:var(--accent); background:#fdeef1; border:1px solid #f6d6de; border-radius:8px; min-width:2.1rem; height:1.95rem; display:flex; align-items:center; justify-content:center; font-size:.82rem; margin-top:.1rem; }
+.toc-chapter-title{ font-family:Georgia,serif; font-weight:700; font-size:1.03rem; color:var(--ink); }
+.toc-chapter-subtitle{ display:block; font-size:.83rem; font-style:italic; color:var(--muted); margin-top:.18rem; line-height:1.45; }
+.toc-section-list{ list-style:none; margin:.55rem 0 .2rem 3.05rem; padding:0; }
+.toc-section-list li{ display:grid; grid-template-columns:2.7rem 1fr; align-items:baseline; font-size:.82rem; color:#3c4451; line-height:1.5; padding:.15rem 0; border-top:1px dotted var(--line); }
+.toc-section-list li:first-child{ border-top:none; }
+.toc-section-num{ font-weight:700; color:#9aa3b2; font-size:.73rem; }
+.toc-section-list li.lab{ font-style:italic; color:var(--muted); }
+.toc-section-list li.lab .toc-section-num{ color:var(--accent); font-style:normal; letter-spacing:.04em; }
+.capstone-options{ margin:.6rem 0 .2rem 3.05rem; font-size:.8rem; color:var(--muted); }
+.capstone-options b{ color:#3c4451; font-style:normal; }
+
+.toc-part.toc-capstone .toc-part-header{ background:linear-gradient(135deg,#5a1e34,#8e2a4a); }
+.toc-part.toc-capstone .toc-chapter-num{ color:#8e2a4a; background:#f8edf1; border-color:#ecd3dc; }
+
+footer.toc-footer{ text-align:center; padding:2.4rem 1.5rem 2.6rem; color:var(--muted); font-size:.85rem; border-top:1px solid var(--line); background:#fff; }
+footer.toc-footer a{ color:var(--band2); text-decoration:none; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="chapter-header">
+<nav class="header-nav">
+<a class="book-title-link" href="index.html">Building Tabular AI: From Structured Data to Decision Intelligence</a>
+<span aria-current="page" class="toc-link" title="Table of Contents"><span class="toc-icon">&#9776;</span> Contents</span>
+</nav>
+<h1>Table of Contents</h1>
+<p class="chapter-subtitle">A practitioner's guide to tabular modeling, feature engineering, gradient boosting, deep tabular learning, causal inference, and decision intelligence.</p>
+<p class="chapter-subtitle edition">Hands-On AI Science Series &#183; In Development 2026</p>
+</header>
+<p class="toc-draft-note">10 parts &#183; 50 chapters &#183; 350 sections &#183; 50 hands-on labs, plus front matter, 7 appendices, and a capstone. This is the planned table of contents; chapters are in development.</p>
+<main class="toc-main" id="main-content">
+
+<section class="toc-part toc-front-matter" id="front-matter">
+<header class="toc-part-header">
+<h2 class="toc-part-title"><span class="toc-part-prefix">Front Matter</span> <span class="toc-part-sep">&#183;</span> Why This Book Exists</h2><span class="toc-part-count">5 entries</span>
+</header>
+<ol class="toc-chapter-list">
+<li class="toc-chapter"><div class="toc-chapter-head"><span class="toc-chapter-num">F1</span><div><span class="toc-chapter-title">Why This Book Exists</span><span class="toc-chapter-subtitle">Tabular data runs banks, hospitals, retailers, and labs, yet it is taught as Kaggle tricks; this book treats it as a deep AI discipline.</span></div></div></li>
+<li class="toc-chapter"><div class="toc-chapter-head"><span class="toc-chapter-num">F2</span><div><span class="toc-chapter-title">What This Book Covers</span><span class="toc-chapter-subtitle">The five-verb arc: shape, predict, explain, decide, operate, from representation to production.</span></div></div></li>
+<li class="toc-chapter"><div class="toc-chapter-head"><span class="toc-chapter-num">F3</span><div><span class="toc-chapter-title">Who Should Read This Book</span><span class="toc-chapter-subtitle">Students and practitioners who build predictive and decision systems from relational, transactional, clinical, and operational data.</span></div></div></li>
+<li class="toc-chapter"><div class="toc-chapter-head"><span class="toc-chapter-num">F4</span><div><span class="toc-chapter-title">How to Use This Book</span><span class="toc-chapter-subtitle">Reading paths for applied ML engineers, data scientists, risk and finance, healthcare, and researchers.</span></div></div></li>
+<li class="toc-chapter"><div class="toc-chapter-head"><span class="toc-chapter-num">F5</span><div><span class="toc-chapter-title">Running Tools and Datasets</span><span class="toc-chapter-subtitle">The Python stack and the representative datasets, from Adult Income to fraud and clinical tables, used throughout.</span></div></div></li>
+</ol>
+</section>
+
+<section class="toc-part" data-part-num="1" id="part-1">
+<header class="toc-part-header">
+<h2 class="toc-part-title"><span class="toc-part-prefix">Part I</span> <span class="toc-part-sep">&#183;</span> Foundations of Structured Data Intelligence</h2><span class="toc-part-count">5 chapters &#183; 35 sections</span>
+<p class="toc-part-subtitle">Tabular AI as structured prediction and decision-making over entities, events, and relational context, and the leakage-safe validation it all rests on.</p>
+</header>
+<ol class="toc-chapter-list">
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">1</span><div>
+<span class="toc-chapter-title">What Is Tabular AI?</span>
+<span class="toc-chapter-subtitle">The what and why of tabular AI: the tasks, the full pipeline, and the ways it fails in production.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">1.1</span> Why tables dominate deployed AI</li>
+<li><span class="toc-section-num">1.2</span> Rows, columns, entities, events, and decisions</li>
+<li><span class="toc-section-num">1.3</span> Prediction, ranking, scoring, segmentation, and policy</li>
+<li><span class="toc-section-num">1.4</span> Tabular AI versus vision, language, and audio AI</li>
+<li><span class="toc-section-num">1.5</span> The full pipeline: data &#8594; features &#8594; model &#8594; decision &#8594; monitoring</li>
+<li><span class="toc-section-num">1.6</span> Why tabular problems fail in production</li>
+<li><span class="toc-section-num">1.7</span> Book map: shape, predict, explain, decide, operate</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Inspect several tabular datasets and classify task type, entity type, target definition, leakage risk, and decision use.</li>
+</ol>
+</li>
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">2</span><div>
+<span class="toc-chapter-title">Tables, Schemas, and Relational Structure</span>
+<span class="toc-chapter-subtitle">Keys, joins, and dimensions: the relational structure every feature table is built from.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">2.1</span> Tables as typed records</li>
+<li><span class="toc-section-num">2.2</span> Primary keys, foreign keys, and entity resolution</li>
+<li><span class="toc-section-num">2.3</span> Fact tables and dimension tables</li>
+<li><span class="toc-section-num">2.4</span> One-to-one, one-to-many, and many-to-many joins</li>
+<li><span class="toc-section-num">2.5</span> Denormalization and feature tables</li>
+<li><span class="toc-section-num">2.6</span> Slowly changing dimensions</li>
+<li><span class="toc-section-num">2.7</span> Data contracts and schema evolution</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Build a feature table from normalized relational data using SQL/DuckDB and verify key integrity.</li>
+</ol>
+</li>
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">3</span><div>
+<span class="toc-chapter-title">Data Quality, Missingness, and Cleaning</span>
+<span class="toc-chapter-subtitle">Missingness, invalid values, and the craft of cleaning without deleting the signal.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">3.1</span> Data types and semantic types</li>
+<li><span class="toc-section-num">3.2</span> Missing completely at random, at random, and not at random</li>
+<li><span class="toc-section-num">3.3</span> Invalid values, outliers, and duplicates</li>
+<li><span class="toc-section-num">3.4</span> Imputation methods</li>
+<li><span class="toc-section-num">3.5</span> Missingness as signal</li>
+<li><span class="toc-section-num">3.6</span> Data validation tests</li>
+<li><span class="toc-section-num">3.7</span> Cleaning without destroying signal</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Create a data-quality report and compare imputation strategies on downstream model performance.</li>
+</ol>
+</li>
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">4</span><div>
+<span class="toc-chapter-title">Target Definition and Label Engineering</span>
+<span class="toc-chapter-subtitle">The target is a design decision; small changes to it reshape the whole model.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">4.1</span> What exactly is the model predicting?</li>
+<li><span class="toc-section-num">4.2</span> Observation windows and prediction windows</li>
+<li><span class="toc-section-num">4.3</span> Label delay and censoring</li>
+<li><span class="toc-section-num">4.4</span> Proxy labels and weak supervision</li>
+<li><span class="toc-section-num">4.5</span> Multi-class, multi-label, regression, ranking, and survival targets</li>
+<li><span class="toc-section-num">4.6</span> Target leakage from future information</li>
+<li><span class="toc-section-num">4.7</span> Label documentation</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Define churn, fraud, or risk labels from event history and show how small definition changes alter model behavior.</li>
+</ol>
+</li>
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">5</span><div>
+<span class="toc-chapter-title">Validation, Splitting, and Leakage</span>
+<span class="toc-chapter-subtitle">The most common way tabular results lie is an optimistic split; here is how to validate honestly.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">5.1</span> Random splits and when they lie</li>
+<li><span class="toc-section-num">5.2</span> Time-based splits</li>
+<li><span class="toc-section-num">5.3</span> Group and entity splits</li>
+<li><span class="toc-section-num">5.4</span> Cross-validation for tabular data</li>
+<li><span class="toc-section-num">5.5</span> Leakage through joins, aggregates, preprocessing, and duplicates</li>
+<li><span class="toc-section-num">5.6</span> Benchmark design</li>
+<li><span class="toc-section-num">5.7</span> Reproducible validation protocols</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Build leakage-safe validation for a transactional prediction task and compare it with an optimistic random split.</li>
+</ol>
+</li>
+</ol>
+</section>
+
+<section class="toc-part" data-part-num="2" id="part-2">
+<header class="toc-part-header">
+<h2 class="toc-part-title"><span class="toc-part-prefix">Part II</span> <span class="toc-part-sep">&#183;</span> Statistical and Machine Learning Foundations</h2><span class="toc-part-count">5 chapters &#183; 35 sections</span>
+<p class="toc-part-subtitle">The statistical spine behind tabular prediction: exploratory analysis, linear models, trees, ensembles, and gradient boosting.</p>
+</header>
+<ol class="toc-chapter-list">
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">6</span><div>
+<span class="toc-chapter-title">Exploratory Data Analysis for Tabular AI</span>
+<span class="toc-chapter-subtitle">Reading a dataset before modeling it: distributions, associations, segments, and leakage clues.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">6.1</span> Distributions and summary statistics</li>
+<li><span class="toc-section-num">6.2</span> Correlation and association</li>
+<li><span class="toc-section-num">6.3</span> Conditional distributions</li>
+<li><span class="toc-section-num">6.4</span> Segment analysis</li>
+<li><span class="toc-section-num">6.5</span> Target leakage clues</li>
+<li><span class="toc-section-num">6.6</span> Visualizing high-cardinality categories</li>
+<li><span class="toc-section-num">6.7</span> EDA as model-debugging preparation</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Produce an EDA notebook that identifies data issues, predictive variables, and leakage suspects.</li>
+</ol>
+</li>
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">7</span><div>
+<span class="toc-chapter-title">Linear and Generalized Linear Models</span>
+<span class="toc-chapter-subtitle">Regularized linear and generalized linear models: the strong, interpretable baseline real work starts from.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">7.1</span> Linear regression and least squares</li>
+<li><span class="toc-section-num">7.2</span> Logistic regression</li>
+<li><span class="toc-section-num">7.3</span> Regularization: ridge, lasso, and elastic net</li>
+<li><span class="toc-section-num">7.4</span> Interactions and nonlinear transformations</li>
+<li><span class="toc-section-num">7.5</span> Generalized linear models</li>
+<li><span class="toc-section-num">7.6</span> Interpretability and coefficient traps</li>
+<li><span class="toc-section-num">7.7</span> Strong baselines for real work</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Build a regularized logistic regression risk score and interpret coefficients carefully.</li>
+</ol>
+</li>
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">8</span><div>
+<span class="toc-chapter-title">Trees and Rule-Based Models</span>
+<span class="toc-chapter-subtitle">A single decision tree is weak but legible; understanding it explains everything that follows.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">8.1</span> Decision trees</li>
+<li><span class="toc-section-num">8.2</span> Splits, impurity, and pruning</li>
+<li><span class="toc-section-num">8.3</span> Handling categorical variables</li>
+<li><span class="toc-section-num">8.4</span> Missing values in trees</li>
+<li><span class="toc-section-num">8.5</span> Rule lists and rule sets</li>
+<li><span class="toc-section-num">8.6</span> Interpretability versus instability</li>
+<li><span class="toc-section-num">8.7</span> Trees as diagnostic models</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Train a decision tree and extract a compact rule-based explanation for a stakeholder.</li>
+</ol>
+</li>
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">9</span><div>
+<span class="toc-chapter-title">Ensembles and Random Forests</span>
+<span class="toc-chapter-subtitle">Bagging many trees: random forests, out-of-bag scores, and the feature-importance traps to avoid.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">9.1</span> Bias, variance, and bagging</li>
+<li><span class="toc-section-num">9.2</span> Random forests</li>
+<li><span class="toc-section-num">9.3</span> Extra trees</li>
+<li><span class="toc-section-num">9.4</span> Out-of-bag evaluation</li>
+<li><span class="toc-section-num">9.5</span> Feature-importance pitfalls</li>
+<li><span class="toc-section-num">9.6</span> Proximities and anomaly detection</li>
+<li><span class="toc-section-num">9.7</span> When random forests are enough</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Compare random forest feature importance with permutation importance under correlated features.</li>
+</ol>
+</li>
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">10</span><div>
+<span class="toc-chapter-title">Gradient Boosting Machines</span>
+<span class="toc-chapter-subtitle">Gradient boosting is the tabular baseline to beat; XGBoost, LightGBM, and CatBoost, tuned.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">10.1</span> Boosting intuition</li>
+<li><span class="toc-section-num">10.2</span> Gradient boosting as functional gradient descent</li>
+<li><span class="toc-section-num">10.3</span> XGBoost</li>
+<li><span class="toc-section-num">10.4</span> LightGBM</li>
+<li><span class="toc-section-num">10.5</span> CatBoost and categorical handling</li>
+<li><span class="toc-section-num">10.6</span> Hyperparameters that matter</li>
+<li><span class="toc-section-num">10.7</span> Why boosting is the tabular deep-learning baseline</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Build XGBoost, LightGBM, and CatBoost models and tune them with Optuna on a leakage-safe split.</li>
+</ol>
+</li>
+</ol>
+</section>
+
+<section class="toc-part" data-part-num="3" id="part-3">
+<header class="toc-part-header">
+<h2 class="toc-part-title"><span class="toc-part-prefix">Part III</span> <span class="toc-part-sep">&#183;</span> Feature Engineering and Representation Learning</h2><span class="toc-part-count">5 chapters &#183; 35 sections</span>
+<p class="toc-part-subtitle">Feature construction as the central craft: numeric, categorical, temporal, external, and reusable feature pipelines.</p>
+</header>
+<ol class="toc-chapter-list">
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">11</span><div>
+<span class="toc-chapter-title">Numeric Feature Engineering</span>
+<span class="toc-chapter-subtitle">Turning raw numbers into signal: scaling, binning, ratios, aggregates, and interactions.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">11.1</span> Scaling and transformations</li>
+<li><span class="toc-section-num">11.2</span> Binning and monotonic transformations</li>
+<li><span class="toc-section-num">11.3</span> Ratios, differences, and domain formulas</li>
+<li><span class="toc-section-num">11.4</span> Aggregates and rolling statistics</li>
+<li><span class="toc-section-num">11.5</span> Outlier treatment</li>
+<li><span class="toc-section-num">11.6</span> Interactions</li>
+<li><span class="toc-section-num">11.7</span> Feature documentation</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Engineer numeric features for a credit or churn dataset and measure incremental value.</li>
+</ol>
+</li>
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">12</span><div>
+<span class="toc-chapter-title">Categorical Feature Engineering</span>
+<span class="toc-chapter-subtitle">Encoding categories without leaking: one-hot, target encoding, hashing, and embeddings.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">12.1</span> One-hot encoding</li>
+<li><span class="toc-section-num">12.2</span> Ordinal encoding</li>
+<li><span class="toc-section-num">12.3</span> Target encoding and leakage-safe variants</li>
+<li><span class="toc-section-num">12.4</span> The hashing trick</li>
+<li><span class="toc-section-num">12.5</span> High-cardinality categories</li>
+<li><span class="toc-section-num">12.6</span> Rare category handling</li>
+<li><span class="toc-section-num">12.7</span> Categorical embeddings</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Compare one-hot, target encoding, CatBoost handling, and embeddings for high-cardinality variables.</li>
+</ol>
+</li>
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">13</span><div>
+<span class="toc-chapter-title">Time, Events, and Aggregation Features</span>
+<span class="toc-chapter-subtitle">Time is where leakage hides; point-in-time features from event logs, done correctly.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">13.1</span> Event logs and temporal tables</li>
+<li><span class="toc-section-num">13.2</span> Recency, frequency, and monetary features</li>
+<li><span class="toc-section-num">13.3</span> Rolling windows</li>
+<li><span class="toc-section-num">13.4</span> Snapshot construction</li>
+<li><span class="toc-section-num">13.5</span> Point-in-time correctness</li>
+<li><span class="toc-section-num">13.6</span> Feature freshness</li>
+<li><span class="toc-section-num">13.7</span> Temporal leakage tests</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Build point-in-time correct features from transactions using observation and prediction windows.</li>
+</ol>
+</li>
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">14</span><div>
+<span class="toc-chapter-title">Text, Image, and External Features in Tables</span>
+<span class="toc-chapter-subtitle">Bringing text, images, geography, and external models into a table as features.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">14.1</span> Tables with unstructured columns</li>
+<li><span class="toc-section-num">14.2</span> Text embeddings as tabular features</li>
+<li><span class="toc-section-num">14.3</span> Image and audio embeddings as features</li>
+<li><span class="toc-section-num">14.4</span> Geospatial features</li>
+<li><span class="toc-section-num">14.5</span> Knowledge-base enrichment</li>
+<li><span class="toc-section-num">14.6</span> Feature drift from external models</li>
+<li><span class="toc-section-num">14.7</span> Multimodal tabular systems</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Add text embeddings from product descriptions or notes to a tabular model and evaluate lift.</li>
+</ol>
+</li>
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">15</span><div>
+<span class="toc-chapter-title">Feature Stores and Reusable Feature Pipelines</span>
+<span class="toc-chapter-subtitle">Defining features once and serving them everywhere, without training-serving skew.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">15.1</span> Offline versus online features</li>
+<li><span class="toc-section-num">15.2</span> Feature definitions and ownership</li>
+<li><span class="toc-section-num">15.3</span> Point-in-time joins</li>
+<li><span class="toc-section-num">15.4</span> Feature materialization</li>
+<li><span class="toc-section-num">15.5</span> Training-serving skew</li>
+<li><span class="toc-section-num">15.6</span> Feature monitoring</li>
+<li><span class="toc-section-num">15.7</span> Build-versus-buy decisions</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Implement a minimal feature store pattern with offline training data and online-style lookup.</li>
+</ol>
+</li>
+</ol>
+</section>
+
+<section class="toc-part" data-part-num="4" id="part-4">
+<header class="toc-part-header">
+<h2 class="toc-part-title"><span class="toc-part-prefix">Part IV</span> <span class="toc-part-sep">&#183;</span> Advanced Tabular Modeling</h2><span class="toc-part-count">5 chapters &#183; 35 sections</span>
+<p class="toc-part-subtitle">Modern tabular models and the frontier beyond boosting: neural, relational, graph, AutoML, and foundation models.</p>
+</header>
+<ol class="toc-chapter-list">
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">16</span><div>
+<span class="toc-chapter-title">Neural Networks for Tabular Data</span>
+<span class="toc-chapter-subtitle">Why plain MLPs disappoint on tables, and the entity-embedding and attentive models that do not.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">16.1</span> Why plain MLPs often disappoint</li>
+<li><span class="toc-section-num">16.2</span> Normalization and regularization</li>
+<li><span class="toc-section-num">16.3</span> Entity embeddings</li>
+<li><span class="toc-section-num">16.4</span> Wide-and-deep models</li>
+<li><span class="toc-section-num">16.5</span> TabNet-style attentive models</li>
+<li><span class="toc-section-num">16.6</span> FT-Transformer and modern tabular transformers</li>
+<li><span class="toc-section-num">16.7</span> When neural tabular models help</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Compare an MLP, an entity-embedding model, and gradient boosting on mixed numerical/categorical data.</li>
+</ol>
+</li>
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">17</span><div>
+<span class="toc-chapter-title">Deep Learning for Relational Tables</span>
+<span class="toc-chapter-subtitle">Learning directly from multiple tables and variable-length entity histories.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">17.1</span> Multi-table learning</li>
+<li><span class="toc-section-num">17.2</span> Relational feature learning</li>
+<li><span class="toc-section-num">17.3</span> Set encoders for one-to-many relations</li>
+<li><span class="toc-section-num">17.4</span> Entity histories as sequences</li>
+<li><span class="toc-section-num">17.5</span> Retrieval over similar entities</li>
+<li><span class="toc-section-num">17.6</span> Relational deep-learning systems</li>
+<li><span class="toc-section-num">17.7</span> Scalability challenges</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Build a model that combines customer static features with a variable-length transaction history.</li>
+</ol>
+</li>
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">18</span><div>
+<span class="toc-chapter-title">Graph-Enhanced Tabular AI</span>
+<span class="toc-chapter-subtitle">When tables imply graphs: entity and transaction graphs, GNNs, and fraud rings.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">18.1</span> When tables imply graphs</li>
+<li><span class="toc-section-num">18.2</span> Entity graphs and transaction graphs</li>
+<li><span class="toc-section-num">18.3</span> Graph features for tabular models</li>
+<li><span class="toc-section-num">18.4</span> Graph neural networks</li>
+<li><span class="toc-section-num">18.5</span> Fraud rings and relational risk</li>
+<li><span class="toc-section-num">18.6</span> Heterogeneous graphs</li>
+<li><span class="toc-section-num">18.7</span> Combining GNNs with boosting</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Construct a transaction graph and add graph-derived features to a fraud model.</li>
+</ol>
+</li>
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">19</span><div>
+<span class="toc-chapter-title">AutoML and Hyperparameter Optimization</span>
+<span class="toc-chapter-subtitle">Searching architectures and hyperparameters responsibly, and when AutoML helps or hurts.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">19.1</span> Search spaces for tabular ML</li>
+<li><span class="toc-section-num">19.2</span> Bayesian optimization</li>
+<li><span class="toc-section-num">19.3</span> Multi-fidelity search</li>
+<li><span class="toc-section-num">19.4</span> Ensembling and stacking</li>
+<li><span class="toc-section-num">19.5</span> AutoML systems</li>
+<li><span class="toc-section-num">19.6</span> Reproducibility and compute budgets</li>
+<li><span class="toc-section-num">19.7</span> When AutoML is helpful or dangerous</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Run an AutoML or Optuna workflow and compare it with a hand-built tuned baseline.</li>
+</ol>
+</li>
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">20</span><div>
+<span class="toc-chapter-title">Foundation Models for Tabular Data</span>
+<span class="toc-chapter-subtitle">What a tabular foundation model would mean, and how close in-context table models are today.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">20.1</span> What would a tabular foundation model mean?</li>
+<li><span class="toc-section-num">20.2</span> In-context learning over tables</li>
+<li><span class="toc-section-num">20.3</span> Table transformers and row/column tokenization</li>
+<li><span class="toc-section-num">20.4</span> LLMs for table reasoning</li>
+<li><span class="toc-section-num">20.5</span> Synthetic pretraining tasks</li>
+<li><span class="toc-section-num">20.6</span> Transfer across datasets</li>
+<li><span class="toc-section-num">20.7</span> Current limits and the research frontier</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Evaluate an in-context tabular model or LLM-assisted table-reasoning workflow on small datasets.</li>
+</ol>
+</li>
+</ol>
+</section>
+
+<section class="toc-part" data-part-num="5" id="part-5">
+<header class="toc-part-header">
+<h2 class="toc-part-title"><span class="toc-part-prefix">Part V</span> <span class="toc-part-sep">&#183;</span> Imbalance, Rare Events, Risk, and Anomaly Detection</h2><span class="toc-part-count">5 chapters &#183; 35 sections</span>
+<p class="toc-part-subtitle">The problems that dominate deployment: rare positives, high-cost errors, fraud, risk, anomalies, and time-to-event.</p>
+</header>
+<ol class="toc-chapter-list">
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">21</span><div>
+<span class="toc-chapter-title">Class Imbalance and Rare Events</span>
+<span class="toc-chapter-subtitle">Rare positives break accuracy; the metrics, sampling, thresholds, and costs that fix it.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">21.1</span> Why accuracy fails</li>
+<li><span class="toc-section-num">21.2</span> Precision, recall, PR-AUC, and ROC-AUC</li>
+<li><span class="toc-section-num">21.3</span> Resampling and weighting</li>
+<li><span class="toc-section-num">21.4</span> Threshold tuning</li>
+<li><span class="toc-section-num">21.5</span> Cost-sensitive learning</li>
+<li><span class="toc-section-num">21.6</span> Extreme imbalance</li>
+<li><span class="toc-section-num">21.7</span> Operational alert budgets</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Build a rare-event classifier and choose thresholds using a cost matrix and alert budget.</li>
+</ol>
+</li>
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">22</span><div>
+<span class="toc-chapter-title">Fraud and Abuse Detection</span>
+<span class="toc-chapter-subtitle">Fraud is an adversary that adapts; velocity features, graphs, delayed labels, and review queues.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">22.1</span> Fraud as adaptive behavior</li>
+<li><span class="toc-section-num">22.2</span> Transaction features</li>
+<li><span class="toc-section-num">22.3</span> Velocity features</li>
+<li><span class="toc-section-num">22.4</span> Graph signals</li>
+<li><span class="toc-section-num">22.5</span> Delayed labels and chargebacks</li>
+<li><span class="toc-section-num">22.6</span> Human review queues</li>
+<li><span class="toc-section-num">22.7</span> Monitoring adversarial drift</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Build a fraud detection pipeline with delayed labels and human-review thresholding.</li>
+</ol>
+</li>
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">23</span><div>
+<span class="toc-chapter-title">Credit, Risk, and Scoring Systems</span>
+<span class="toc-chapter-subtitle">Credit scoring as regulated tabular AI: probability of default, scorecards, and calibration.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">23.1</span> Risk scoring as tabular AI</li>
+<li><span class="toc-section-num">23.2</span> Probability of default</li>
+<li><span class="toc-section-num">23.3</span> Scorecards</li>
+<li><span class="toc-section-num">23.4</span> Monotonic constraints</li>
+<li><span class="toc-section-num">23.5</span> Calibration and expected loss</li>
+<li><span class="toc-section-num">23.6</span> Regulatory interpretability</li>
+<li><span class="toc-section-num">23.7</span> Reject inference and selection bias</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Build a calibrated credit risk score and compare a logistic scorecard with gradient boosting.</li>
+</ol>
+</li>
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">24</span><div>
+<span class="toc-chapter-title">Anomaly and Outlier Detection</span>
+<span class="toc-chapter-subtitle">Finding what does not belong when you have no labels, and explaining the alert.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">24.1</span> Outliers versus anomalies</li>
+<li><span class="toc-section-num">24.2</span> Statistical methods</li>
+<li><span class="toc-section-num">24.3</span> Isolation Forest and LOF</li>
+<li><span class="toc-section-num">24.4</span> Autoencoder-based anomaly detection</li>
+<li><span class="toc-section-num">24.5</span> Density estimation</li>
+<li><span class="toc-section-num">24.6</span> Evaluating without ground truth</li>
+<li><span class="toc-section-num">24.7</span> Alert explanation</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Build an unsupervised anomaly detector and validate it with synthetic anomalies and analyst review criteria.</li>
+</ol>
+</li>
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">25</span><div>
+<span class="toc-chapter-title">Survival, Censoring, and Time-to-Event Modeling</span>
+<span class="toc-chapter-subtitle">When the question is not if but when: censoring, Kaplan-Meier, Cox, and deep survival models.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">25.1</span> Time-to-event data</li>
+<li><span class="toc-section-num">25.2</span> Censoring</li>
+<li><span class="toc-section-num">25.3</span> Kaplan-Meier curves</li>
+<li><span class="toc-section-num">25.4</span> Cox models</li>
+<li><span class="toc-section-num">25.5</span> Random survival forests</li>
+<li><span class="toc-section-num">25.6</span> Deep survival models</li>
+<li><span class="toc-section-num">25.7</span> Applications in churn, failure, health, and credit</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Model time to churn or failure and compare binary prediction with survival analysis.</li>
+</ol>
+</li>
+</ol>
+</section>
+
+<section class="toc-part" data-part-num="6" id="part-6">
+<header class="toc-part-header">
+<h2 class="toc-part-title"><span class="toc-part-prefix">Part VI</span> <span class="toc-part-sep">&#183;</span> Explainability, Debugging, and Trust</h2><span class="toc-part-count">5 chapters &#183; 35 sections</span>
+<p class="toc-part-subtitle">Making tabular models understandable enough for high-stakes use: interpretation, recourse, debugging, fairness, and governance.</p>
+</header>
+<ol class="toc-chapter-list">
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">26</span><div>
+<span class="toc-chapter-title">Interpreting Tabular Models</span>
+<span class="toc-chapter-subtitle">Global and local explanation: permutation importance, PDP, ICE, ALE, and SHAP, and their failure modes.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">26.1</span> Global versus local explanations</li>
+<li><span class="toc-section-num">26.2</span> Coefficients and odds ratios</li>
+<li><span class="toc-section-num">26.3</span> Permutation importance</li>
+<li><span class="toc-section-num">26.4</span> Partial dependence plots</li>
+<li><span class="toc-section-num">26.5</span> ICE and ALE plots</li>
+<li><span class="toc-section-num">26.6</span> SHAP values</li>
+<li><span class="toc-section-num">26.7</span> Explanation failure modes</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Build an explanation dashboard with permutation importance, PDP, ICE, and SHAP.</li>
+</ol>
+</li>
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">27</span><div>
+<span class="toc-chapter-title">Counterfactuals and Recourse</span>
+<span class="toc-chapter-subtitle">Not just why, but what to change: counterfactuals and actionable, fair recourse.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">27.1</span> What would need to change?</li>
+<li><span class="toc-section-num">27.2</span> Counterfactual explanation</li>
+<li><span class="toc-section-num">27.3</span> Actionability constraints</li>
+<li><span class="toc-section-num">27.4</span> Recourse fairness</li>
+<li><span class="toc-section-num">27.5</span> Optimization approaches</li>
+<li><span class="toc-section-num">27.6</span> Human review</li>
+<li><span class="toc-section-num">27.7</span> Counterfactual pitfalls</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Generate counterfactual explanations for a credit or churn model with realistic action constraints.</li>
+</ol>
+</li>
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">28</span><div>
+<span class="toc-chapter-title">Model Debugging and Error Analysis</span>
+<span class="toc-chapter-subtitle">Debugging models like software: slices, cohorts, error clusters, and label audits.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">28.1</span> Slice-based evaluation</li>
+<li><span class="toc-section-num">28.2</span> Cohort analysis</li>
+<li><span class="toc-section-num">28.3</span> Error clustering</li>
+<li><span class="toc-section-num">28.4</span> Label audit</li>
+<li><span class="toc-section-num">28.5</span> Feature leakage diagnosis</li>
+<li><span class="toc-section-num">28.6</span> Data quality debugging</li>
+<li><span class="toc-section-num">28.7</span> Debugging playbooks</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Create an error-analysis report that identifies failure slices and proposes data and model fixes.</li>
+</ol>
+</li>
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">29</span><div>
+<span class="toc-chapter-title">Fairness and Bias in Structured Data</span>
+<span class="toc-chapter-subtitle">Where bias enters tabular data, how to measure it, and what mitigation actually costs.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">29.1</span> Sources of bias in tabular data</li>
+<li><span class="toc-section-num">29.2</span> Group fairness metrics</li>
+<li><span class="toc-section-num">29.3</span> Individual fairness and similarity</li>
+<li><span class="toc-section-num">29.4</span> Proxy variables</li>
+<li><span class="toc-section-num">29.5</span> Bias mitigation methods</li>
+<li><span class="toc-section-num">29.6</span> Fairness under shift</li>
+<li><span class="toc-section-num">29.7</span> Responsible reporting</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Evaluate a model for subgroup performance and proxy-variable effects, then test mitigation strategies.</li>
+</ol>
+</li>
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">30</span><div>
+<span class="toc-chapter-title">Model Cards, Data Cards, and Governance</span>
+<span class="toc-chapter-subtitle">Documentation as engineering: data cards, model cards, and decision cards for deployed policies.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">30.1</span> Documentation as engineering</li>
+<li><span class="toc-section-num">30.2</span> Data cards for tabular datasets</li>
+<li><span class="toc-section-num">30.3</span> Model cards for predictive systems</li>
+<li><span class="toc-section-num">30.4</span> Decision cards for deployed policies</li>
+<li><span class="toc-section-num">30.5</span> Approval workflows</li>
+<li><span class="toc-section-num">30.6</span> Audit trails</li>
+<li><span class="toc-section-num">30.7</span> Governance for regulated domains</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Write a complete data card, model card, and deployment decision card for a tabular model.</li>
+</ol>
+</li>
+</ol>
+</section>
+
+<section class="toc-part" data-part-num="7" id="part-7">
+<header class="toc-part-header">
+<h2 class="toc-part-title"><span class="toc-part-prefix">Part VII</span> <span class="toc-part-sep">&#183;</span> Causal Inference, Experiments, and Decision Intelligence</h2><span class="toc-part-count">5 chapters &#183; 35 sections</span>
+<p class="toc-part-subtitle">Beyond prediction into decisions: causal graphs, experiments, observational inference, uplift, and optimized action.</p>
+</header>
+<ol class="toc-chapter-list">
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">31</span><div>
+<span class="toc-chapter-title">Prediction Is Not Causation</span>
+<span class="toc-chapter-subtitle">A strong predictor can be a terrible basis for a decision; the difference is causation.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">31.1</span> Associational versus causal questions</li>
+<li><span class="toc-section-num">31.2</span> Confounding</li>
+<li><span class="toc-section-num">31.3</span> Causal graphs</li>
+<li><span class="toc-section-num">31.4</span> Interventions and counterfactuals</li>
+<li><span class="toc-section-num">31.5</span> Selection bias</li>
+<li><span class="toc-section-num">31.6</span> Bad controls and leakage-like causal errors</li>
+<li><span class="toc-section-num">31.7</span> When prediction is enough</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Use a causal graph to explain why a strong predictive feature may be invalid for decision-making.</li>
+</ol>
+</li>
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">32</span><div>
+<span class="toc-chapter-title">A/B Testing and Experimentation</span>
+<span class="toc-chapter-subtitle">The gold standard: randomized experiments, guardrails, power, and reading a test honestly.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">32.1</span> Randomized experiments</li>
+<li><span class="toc-section-num">32.2</span> Metrics and guardrails</li>
+<li><span class="toc-section-num">32.3</span> Power and sample size</li>
+<li><span class="toc-section-num">32.4</span> Sequential testing</li>
+<li><span class="toc-section-num">32.5</span> Heterogeneous treatment effects</li>
+<li><span class="toc-section-num">32.6</span> Experiment pitfalls</li>
+<li><span class="toc-section-num">32.7</span> From experiment to policy</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Analyze an A/B test and compute treatment effects, confidence intervals, and guardrail metrics.</li>
+</ol>
+</li>
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">33</span><div>
+<span class="toc-chapter-title">Observational Causal Inference</span>
+<span class="toc-chapter-subtitle">Estimating effects without an experiment: matching, propensity, IPW, DiD, and instrumental variables.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">33.1</span> Matching</li>
+<li><span class="toc-section-num">33.2</span> Propensity scores</li>
+<li><span class="toc-section-num">33.3</span> Inverse probability weighting</li>
+<li><span class="toc-section-num">33.4</span> Doubly robust estimation</li>
+<li><span class="toc-section-num">33.5</span> Difference-in-differences</li>
+<li><span class="toc-section-num">33.6</span> Instrumental variables</li>
+<li><span class="toc-section-num">33.7</span> Sensitivity analysis</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Estimate a treatment effect from observational tabular data and compare methods.</li>
+</ol>
+</li>
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">34</span><div>
+<span class="toc-chapter-title">Uplift Modeling and Personalized Interventions</span>
+<span class="toc-chapter-subtitle">Predicting who responds, not who acts: uplift models, Qini curves, and targeting under budget.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">34.1</span> Treatment effect prediction</li>
+<li><span class="toc-section-num">34.2</span> Two-model and transformed-outcome approaches</li>
+<li><span class="toc-section-num">34.3</span> Causal forests</li>
+<li><span class="toc-section-num">34.4</span> Uplift metrics and Qini curves</li>
+<li><span class="toc-section-num">34.5</span> Targeting policies</li>
+<li><span class="toc-section-num">34.6</span> Budget constraints</li>
+<li><span class="toc-section-num">34.7</span> Ethical targeting</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Build an uplift model for marketing or retention and select a treatment policy under budget.</li>
+</ol>
+</li>
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">35</span><div>
+<span class="toc-chapter-title">Decision Optimization from Predictions</span>
+<span class="toc-chapter-subtitle">A prediction is an input, not a decision; turning scores into optimized, constrained action.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">35.1</span> Predictions are inputs, not decisions</li>
+<li><span class="toc-section-num">35.2</span> Threshold policies</li>
+<li><span class="toc-section-num">35.3</span> Utility and cost matrices</li>
+<li><span class="toc-section-num">35.4</span> Constrained optimization</li>
+<li><span class="toc-section-num">35.5</span> Ranking and allocation</li>
+<li><span class="toc-section-num">35.6</span> Human-in-the-loop decision systems</li>
+<li><span class="toc-section-num">35.7</span> Measuring decision quality</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Turn a risk model into an optimized review policy under capacity and fairness constraints.</li>
+</ol>
+</li>
+</ol>
+</section>
+
+<section class="toc-part" data-part-num="8" id="part-8">
+<header class="toc-part-header">
+<h2 class="toc-part-title"><span class="toc-part-prefix">Part VIII</span> <span class="toc-part-sep">&#183;</span> Synthetic Data, Privacy, and Data-Centric AI</h2><span class="toc-part-count">4 chapters &#183; 28 sections</span>
+<p class="toc-part-subtitle">Improving the data itself: data-centric methods, synthetic generation, privacy, and LLM-assisted workflows.</p>
+</header>
+<ol class="toc-chapter-list">
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">36</span><div>
+<span class="toc-chapter-title">Data-Centric Tabular AI</span>
+<span class="toc-chapter-subtitle">When improving the data beats changing the model: labels, features, and active learning.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">36.1</span> Why data improvements often beat model changes</li>
+<li><span class="toc-section-num">36.2</span> Label quality</li>
+<li><span class="toc-section-num">36.3</span> Feature quality</li>
+<li><span class="toc-section-num">36.4</span> Data cleaning prioritization</li>
+<li><span class="toc-section-num">36.5</span> Active learning</li>
+<li><span class="toc-section-num">36.6</span> Weak supervision</li>
+<li><span class="toc-section-num">36.7</span> Data-centric experiment design</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Improve a model by auditing labels and features rather than changing the model class.</li>
+</ol>
+</li>
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">37</span><div>
+<span class="toc-chapter-title">Synthetic Tabular Data</span>
+<span class="toc-chapter-subtitle">Generating tables that are useful and private: copulas, GANs, VAEs, and diffusion.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">37.1</span> Why generate tabular data?</li>
+<li><span class="toc-section-num">37.2</span> Statistical synthesizers</li>
+<li><span class="toc-section-num">37.3</span> Copulas</li>
+<li><span class="toc-section-num">37.4</span> GANs and VAEs for tables</li>
+<li><span class="toc-section-num">37.5</span> Diffusion models for tabular data</li>
+<li><span class="toc-section-num">37.6</span> Utility evaluation</li>
+<li><span class="toc-section-num">37.7</span> Privacy and memorization risk</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Generate synthetic tabular data and evaluate distributional fidelity, downstream utility, and privacy risk.</li>
+</ol>
+</li>
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">38</span><div>
+<span class="toc-chapter-title">Privacy-Preserving Tabular AI</span>
+<span class="toc-chapter-subtitle">Learning from sensitive data: differential privacy, federation, clean rooms, and the attacks they resist.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">38.1</span> Personal and sensitive structured data</li>
+<li><span class="toc-section-num">38.2</span> De-identification limits</li>
+<li><span class="toc-section-num">38.3</span> Differential privacy</li>
+<li><span class="toc-section-num">38.4</span> Federated learning for tables</li>
+<li><span class="toc-section-num">38.5</span> Secure enclaves and clean rooms</li>
+<li><span class="toc-section-num">38.6</span> Privacy attacks</li>
+<li><span class="toc-section-num">38.7</span> Privacy-utility tradeoffs</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Train a model under privacy constraints and compare utility loss with privacy protection.</li>
+</ol>
+</li>
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">39</span><div>
+<span class="toc-chapter-title">LLMs for Tabular Data Workflows</span>
+<span class="toc-chapter-subtitle">LLMs as data assistants: NL-to-SQL, feature ideation, and the hallucinated joins to guard against.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">39.1</span> LLMs as data assistants</li>
+<li><span class="toc-section-num">39.2</span> Natural language to SQL</li>
+<li><span class="toc-section-num">39.3</span> Data cleaning suggestions</li>
+<li><span class="toc-section-num">39.4</span> Feature ideation</li>
+<li><span class="toc-section-num">39.5</span> Automated EDA reports</li>
+<li><span class="toc-section-num">39.6</span> LLM risks: hallucinated joins and wrong assumptions</li>
+<li><span class="toc-section-num">39.7</span> Human-verified LLM workflows</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Build an LLM-assisted EDA and feature-ideation workflow with verification checks.</li>
+</ol>
+</li>
+</ol>
+</section>
+
+<section class="toc-part" data-part-num="9" id="part-9">
+<header class="toc-part-header">
+<h2 class="toc-part-title"><span class="toc-part-prefix">Part IX</span> <span class="toc-part-sep">&#183;</span> Deployment and Operations for Tabular AI</h2><span class="toc-part-count">5 chapters &#183; 35 sections</span>
+<p class="toc-part-subtitle">Turning tabular models into reliable production systems: architecture, monitoring, MLOps, human review, and reliability.</p>
+</header>
+<ol class="toc-chapter-list">
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">40</span><div>
+<span class="toc-chapter-title">Production Tabular ML Architecture</span>
+<span class="toc-chapter-subtitle">Batch, real-time, and streaming scoring, and the feature infrastructure behind each.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">40.1</span> Batch scoring, real-time scoring, and streaming scoring</li>
+<li><span class="toc-section-num">40.2</span> Data warehouses, lakehouses, and feature stores</li>
+<li><span class="toc-section-num">40.3</span> Model serving APIs</li>
+<li><span class="toc-section-num">40.4</span> Online feature lookup</li>
+<li><span class="toc-section-num">40.5</span> Training-serving skew</li>
+<li><span class="toc-section-num">40.6</span> Versioning and reproducibility</li>
+<li><span class="toc-section-num">40.7</span> Architecture patterns</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Deploy a tabular scoring API backed by a reproducible feature pipeline.</li>
+</ol>
+</li>
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">41</span><div>
+<span class="toc-chapter-title">Monitoring Data and Model Drift</span>
+<span class="toc-chapter-subtitle">Data, concept, and label drift: PSI, calibration drift, and retraining triggers.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">41.1</span> Data drift, concept drift, and label drift</li>
+<li><span class="toc-section-num">41.2</span> Population stability index</li>
+<li><span class="toc-section-num">41.3</span> Feature distribution monitoring</li>
+<li><span class="toc-section-num">41.4</span> Calibration drift</li>
+<li><span class="toc-section-num">41.5</span> Performance monitoring with delayed labels</li>
+<li><span class="toc-section-num">41.6</span> Drift alarms and retraining triggers</li>
+<li><span class="toc-section-num">41.7</span> Monitoring dashboards</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Build a drift monitoring dashboard for a deployed tabular model.</li>
+</ol>
+</li>
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">42</span><div>
+<span class="toc-chapter-title">Continuous Training and MLOps</span>
+<span class="toc-chapter-subtitle">Pipelines, registries, CI/CD, safe rollout, and incident response for models.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">42.1</span> Pipelines and orchestration</li>
+<li><span class="toc-section-num">42.2</span> Experiment tracking</li>
+<li><span class="toc-section-num">42.3</span> Model registry</li>
+<li><span class="toc-section-num">42.4</span> CI/CD for ML</li>
+<li><span class="toc-section-num">42.5</span> Backfills and historical recomputation</li>
+<li><span class="toc-section-num">42.6</span> Safe rollout and rollback</li>
+<li><span class="toc-section-num">42.7</span> Incident response</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Create an end-to-end ML pipeline with versioned data, model, metrics, and deployment artifact.</li>
+</ol>
+</li>
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">43</span><div>
+<span class="toc-chapter-title">Human-in-the-Loop Tabular AI</span>
+<span class="toc-chapter-subtitle">Designing review queues and feedback loops where humans and models share the decision.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">43.1</span> Review queues</li>
+<li><span class="toc-section-num">43.2</span> Active learning loops</li>
+<li><span class="toc-section-num">43.3</span> Analyst feedback</li>
+<li><span class="toc-section-num">43.4</span> Decision override logging</li>
+<li><span class="toc-section-num">43.5</span> Triage interfaces</li>
+<li><span class="toc-section-num">43.6</span> Measuring human-AI performance</li>
+<li><span class="toc-section-num">43.7</span> Governance and accountability</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Design a review queue for fraud, risk, or clinical triage with model scores and explanations.</li>
+</ol>
+</li>
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">44</span><div>
+<span class="toc-chapter-title">Cost, Latency, and Reliability</span>
+<span class="toc-chapter-subtitle">The engineering trade-offs: cost, latency, SLAs, complexity, and reliability checklists.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">44.1</span> Batch cost versus online latency</li>
+<li><span class="toc-section-num">44.2</span> Feature computation cost</li>
+<li><span class="toc-section-num">44.3</span> Caching and precomputation</li>
+<li><span class="toc-section-num">44.4</span> SLA design</li>
+<li><span class="toc-section-num">44.5</span> Model complexity tradeoffs</li>
+<li><span class="toc-section-num">44.6</span> Failure modes in production</li>
+<li><span class="toc-section-num">44.7</span> Reliability checklists</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Benchmark batch and real-time scoring alternatives and choose an architecture under constraints.</li>
+</ol>
+</li>
+</ol>
+</section>
+
+<section class="toc-part" data-part-num="10" id="part-10">
+<header class="toc-part-header">
+<h2 class="toc-part-title"><span class="toc-part-prefix">Part X</span> <span class="toc-part-sep">&#183;</span> Applications and Future Directions</h2><span class="toc-part-count">6 chapters &#183; 42 sections</span>
+<p class="toc-part-subtitle">The field synthesized across industry domains, the research frontier, and an end-to-end decision-intelligence capstone.</p>
+</header>
+<ol class="toc-chapter-list">
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">45</span><div>
+<span class="toc-chapter-title">Finance, Credit, and Insurance</span>
+<span class="toc-chapter-subtitle">Credit, fraud, pricing, and claims: a regulated financial AI system, end to end.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">45.1</span> Credit scoring</li>
+<li><span class="toc-section-num">45.2</span> Fraud and AML</li>
+<li><span class="toc-section-num">45.3</span> Pricing and underwriting</li>
+<li><span class="toc-section-num">45.4</span> Claims prediction</li>
+<li><span class="toc-section-num">45.5</span> Stress testing and macro features</li>
+<li><span class="toc-section-num">45.6</span> Regulation and auditability</li>
+<li><span class="toc-section-num">45.7</span> Case study architecture</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Design a regulated financial AI system with model, explanation, monitoring, and governance artifacts.</li>
+</ol>
+</li>
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">46</span><div>
+<span class="toc-chapter-title">Healthcare and Clinical Tabular AI</span>
+<span class="toc-chapter-subtitle">EHR tables, patient-level validation, measurement bias, and clinical workflow safety.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">46.1</span> EHR tables and coding systems</li>
+<li><span class="toc-section-num">46.2</span> Risk prediction</li>
+<li><span class="toc-section-num">46.3</span> Clinical deterioration and readmission</li>
+<li><span class="toc-section-num">46.4</span> Missingness and measurement bias</li>
+<li><span class="toc-section-num">46.5</span> Patient-level validation</li>
+<li><span class="toc-section-num">46.6</span> Clinical workflow integration</li>
+<li><span class="toc-section-num">46.7</span> Safety and validation</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Build a clinical risk model with patient-level splits, calibration, and subgroup analysis.</li>
+</ol>
+</li>
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">47</span><div>
+<span class="toc-chapter-title">Retail, Product, and Customer Intelligence</span>
+<span class="toc-chapter-subtitle">Churn, lifetime value, demand, and uplift: the customer-intelligence stack.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">47.1</span> Churn and retention</li>
+<li><span class="toc-section-num">47.2</span> Lifetime value</li>
+<li><span class="toc-section-num">47.3</span> Recommendation features</li>
+<li><span class="toc-section-num">47.4</span> Demand and inventory signals</li>
+<li><span class="toc-section-num">47.5</span> Pricing and promotion</li>
+<li><span class="toc-section-num">47.6</span> Uplift and targeting</li>
+<li><span class="toc-section-num">47.7</span> Product analytics case study</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Build a churn/uplift workflow that chooses customers for intervention under budget.</li>
+</ol>
+</li>
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">48</span><div>
+<span class="toc-chapter-title">Operations, Manufacturing, and Supply Chain</span>
+<span class="toc-chapter-subtitle">Forecasting, quality, and maintenance: tabular AI on the factory and supply-chain floor.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">48.1</span> Operational data models</li>
+<li><span class="toc-section-num">48.2</span> Forecasting demand with tabular features</li>
+<li><span class="toc-section-num">48.3</span> Quality prediction</li>
+<li><span class="toc-section-num">48.4</span> Maintenance and downtime</li>
+<li><span class="toc-section-num">48.5</span> Optimization and scheduling</li>
+<li><span class="toc-section-num">48.6</span> Human operations dashboards</li>
+<li><span class="toc-section-num">48.7</span> Case study architecture</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Build a quality or delay prediction model and connect it to an operational decision rule.</li>
+</ol>
+</li>
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">49</span><div>
+<span class="toc-chapter-title">Frontier Research in Tabular AI</span>
+<span class="toc-chapter-subtitle">Why tabular AI is still hard, and the open problems defining its research frontier.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">49.1</span> Why tabular AI remains hard</li>
+<li><span class="toc-section-num">49.2</span> Tabular foundation models</li>
+<li><span class="toc-section-num">49.3</span> Relational representation learning</li>
+<li><span class="toc-section-num">49.4</span> Neural-symbolic structured data</li>
+<li><span class="toc-section-num">49.5</span> Causal representation learning</li>
+<li><span class="toc-section-num">49.6</span> Synthetic data and privacy frontiers</li>
+<li><span class="toc-section-num">49.7</span> Open research problems</li>
+<li class="lab"><span class="toc-section-num">Lab</span> Replicate a recent tabular model comparison and write a critical evaluation of when it beats boosting.</li>
+</ol>
+</li>
+
+<li class="toc-chapter">
+<div class="toc-chapter-head"><span class="toc-chapter-num">&#9733;</span><div>
+<span class="toc-chapter-title">Chapter 50 &#183; Capstone: End-to-End Tabular Decision Intelligence System</span>
+<span class="toc-chapter-subtitle">The capstone: build, explain, calibrate, decide, deploy, and document one real system end to end.</span>
+</div></div>
+<ol class="toc-section-list">
+<li><span class="toc-section-num">50.1</span> Choose the domain and decision</li>
+<li><span class="toc-section-num">50.2</span> Build the dataset and target definition</li>
+<li><span class="toc-section-num">50.3</span> Create leakage-safe features</li>
+<li><span class="toc-section-num">50.4</span> Train baselines and strong models</li>
+<li><span class="toc-section-num">50.5</span> Explain, calibrate, and audit</li>
+<li><span class="toc-section-num">50.6</span> Convert predictions into decisions</li>
+<li><span class="toc-section-num">50.7</span> Deploy, monitor, and document</li>
+</ol>
+<p class="capstone-options"><b>Capstone options:</b> credit/risk scoring system &#183; fraud detection and review queue &#183; churn prediction plus uplift targeting &#183; clinical risk prediction &#183; operational delay or quality prediction &#183; synthetic tabular data generation and privacy evaluation.</p>
+</li>
+</ol>
+</section>
+
+<section class="toc-part toc-appendices" id="appendices">
+<header class="toc-part-header">
+<h2 class="toc-part-title"><span class="toc-part-prefix">Appendices</span> <span class="toc-part-sep">&#183;</span> Reference and Pedagogy</h2><span class="toc-part-count">7 appendices</span>
+</header>
+<ol class="toc-chapter-list">
+<li class="toc-chapter"><div class="toc-chapter-head"><span class="toc-chapter-num">A</span><div><span class="toc-chapter-title">Probability, Statistics, and Optimization Refresher</span><span class="toc-chapter-subtitle">Distributions, expectation, variance, likelihood, regularization, gradient descent, convexity, uncertainty, and confidence intervals.</span></div></div></li>
+<li class="toc-chapter"><div class="toc-chapter-head"><span class="toc-chapter-num">B</span><div><span class="toc-chapter-title">SQL, pandas, Polars, and DuckDB Primer</span><span class="toc-chapter-subtitle">Practical structured-data manipulation: joins, windows, groupby, memory management, and reproducible pipelines.</span></div></div></li>
+<li class="toc-chapter"><div class="toc-chapter-head"><span class="toc-chapter-num">C</span><div><span class="toc-chapter-title">Tabular Datasets and Benchmarks</span><span class="toc-chapter-subtitle">A curated dataset catalog with task type, target, leakage risks, license, evaluation protocol, and baseline scores.</span></div></div></li>
+<li class="toc-chapter"><div class="toc-chapter-head"><span class="toc-chapter-num">D</span><div><span class="toc-chapter-title">Metrics Reference</span><span class="toc-chapter-subtitle">Classification, regression, ranking, calibration, imbalance, survival, uplift, fairness, business-utility, and monitoring metrics.</span></div></div></li>
+<li class="toc-chapter"><div class="toc-chapter-head"><span class="toc-chapter-num">E</span><div><span class="toc-chapter-title">Tooling Guide</span><span class="toc-chapter-subtitle">scikit-learn, XGBoost, LightGBM, CatBoost, PyTorch tabular tools, Optuna, SHAP, DoWhy, EconML, SDV, Feast, Evidently, Great Expectations, and MLflow.</span></div></div></li>
+<li class="toc-chapter"><div class="toc-chapter-head"><span class="toc-chapter-num">F</span><div><span class="toc-chapter-title">Course Syllabi</span><span class="toc-chapter-subtitle">Four tracks: a 14-week undergraduate Tabular AI course, a 14-week graduate Decision Intelligence course, a 7-week professional bootcamp, and a 14-week regulated-AI, fairness, and causal-inference seminar.</span></div></div></li>
+<li class="toc-chapter"><div class="toc-chapter-head"><span class="toc-chapter-num">G</span><div><span class="toc-chapter-title">Solutions to Selected Exercises</span><span class="toc-chapter-subtitle">Worked solutions for modeling, leakage diagnosis, causal inference, explainability, and deployment design.</span></div></div></li>
+</ol>
+</section>
+
+<footer class="toc-footer">
+<p>Building Tabular AI: From Structured Data to Decision Intelligence &#183; Hands-On AI Science Series, 2026</p>
+<p><a href="index.html">Home</a> &#183; <a href="building_tabular_ai_book_plan.md">Book plan</a> &#183; <a href="https://github.com/apartsin/tabular-ai-book" rel="noopener" target="_blank">GitHub</a></p>
+</footer>
+</main>
+</body>
+</html>
